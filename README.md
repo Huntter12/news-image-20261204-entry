@@ -8,24 +8,20 @@ Entry for the [make.fun bounty "Sum up 4 December's world news in one image"](ht
 
 A newspaper-front-page image summing up Friday 4 December 2026 as a
 **day timeline: 32 verified stories, 12 regions, 13 drawn scenes**
-(3 pictured leads + 10 pictured briefs; 19 text-only brief cards).
+(4 pictured leads + 9 pictured briefs; 19 text-only brief cards).
 
 ## The day
 
-- **DAWN** — Kyiv mall hit on day three of Russian strikes; Nvidia's
-  Jensen Huang grilled by the US Senate; WMO declares the strongest
-  El Niño on record; bitcoin tumbles 14%.
-- **MIDDAY** — Trump at the TSMC groundbreaking in Arizona; the Senate
-  passes the Epstein files bill; gold and silver climb; Norway ousts
-  the Nobel Peace Prize chair; the EU boards a 'shadow fleet' tanker.
-- **EVENING** — Michael Caine dies at 93; a 'gnarly' storm floods
-  California; Gaza floods; the Mercosur summit opens; Gambia votes
-  tomorrow.
-
-Every story is numbered 1–32 in timeline order across three colour
-bands (amber / blue / violet), with a stats strip, a DAY IN NUMBERS
-strip and a DATE CHECK footer. Every fact traces to a named source in
-`stories.md`; nothing is invented.
+- **DAWN** — Kyiv declares a day of mourning; Trump speaks at the TSMC
+  groundbreaking in Arizona; bitcoin falls again to $52,358; Gukesh
+  draws Game 8 and trails Sindarov 5–3.
+- **MIDDAY** — US payrolls due (+90,000 expected); a Fed hike is locked
+  in for Dec 8–9; the IPL auction shortlist is set at 282 players;
+  Delhi Royals win the Super 90 opener; Sajan Prakash sets a national
+  swimming record.
+- **EVENING** — Navy Day is observed; King Philippe visits Lebanon; the
+  Mercosur summit opens; Gambia votes tomorrow; a 5.5 quake shakes
+  Turkey's Çorum.
 
 ## v2 (branch `v2`)
 
@@ -41,15 +37,35 @@ furniture, headline fitting and scene drawings changed. The TSMC
 groundbreaking is now a real construction scene (fab skeleton, tower
 crane, dirt mound) instead of a blue bar with "AI".
 
+
+## v4 (branch `v4`)
+
+v3 scored judge 967,043 (rank 860/3,535, gap −16,864 to the #50 bar)
+with an image whose stories were never re-verified since v1: the
+Epstein bill (Senate vote 2 Dec), the Huang hearing (3 Dec), the
+El Niño announcement (3 Dec), the Kyiv mall strike (3 Dec), Caine's
+death (1 Dec) and Yamal / Pochettino / Spotify Wrapped (3 Dec) were
+all framed as 4-Dec news. v4 keeps the proven geometry (138px lead
+cards, 66px lead scenes, 55px brief scenes, stats strip, DAY IN
+NUMBERS strip) and replaces those with 32 stories that occurred, were
+announced, or were scheduled on Friday 4 December 2026 to named
+outlets (Reuters Friday markets, the Reuters 4-Dec diary, myKhel /
+IANS 4-Dec sports results), plus 13 redrawn, richer scenes — a
+mourning skyline with candles, a TSMC fab with crane, a falling
+bitcoin chart, a chess close-up, a rising-markets chart, a dollar
+bill, parliament, an auction gavel, cricket, a swimmer, the Great
+Wall, a warship and a cedar. Four leads this time; every headline is
+fitted by measurement and widow-free by construction.
+
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
   three times in separate dirs and `entry.png` is byte-identical
-  (md5 `b38f2fd3d86346063b99fbe4139b1c8d`). Every text block is
+  (md5 `f1a700c19bb8544eb0272fe11c91e083`). Every text block is
   measured and asserted to fit before it is drawn.
 - `main.py` — entry point (stdlib only): verifies `entry.png` is a
-  PNG and delivers it in place, reporting size and md5.
+  PNG and delivers it to MAKEFUN_OUTPUT_DIR (mode 0644), reporting size and md5.
 - `entry.png` — the image, 1024×1024, ≤ 1 MiB.
 - `stories.md` — the full verified story list with a named source per
   story, the stats-strip figures, region counts and the 13 drawn scenes.

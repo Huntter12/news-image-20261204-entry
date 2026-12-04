@@ -1,110 +1,120 @@
-# Stories — Friday 4 December 2026 (verified, with sources)
+# Stories — Friday 4 December 2026 (v4, occurrence-date verified)
 
-Every story below was reported on 4 December 2026 (or is the day's
-scheduled event reported that day). Confirmed facts only; figures as
-reported by the named source. Nothing invented.
+Every story below occurred, was announced, or was scheduled for Friday
+4 December 2026, pinned to the named outlet. Items that are 3-Dec (or
+earlier) occurrences — Epstein bill (Senate vote 2 Dec), Huang hearing
+(3 Dec), El Niño announcement (3 Dec), Kyiv mall strike (3 Dec),
+Michael Caine's death (1 Dec), Yamal / Pochettino / Spotify Wrapped
+(3 Dec) — were REMOVED from the v1 pool and replaced. Diary items
+(Trump TSMC, Mercosur, King Philippe, Gambia) are dated 4 Dec by the
+Reuters diary. Jagran Josh items are per its 4 Dec headlines roundup.
 
-## DAWN
+## DAWN — leads
 
-1. **KYIV MALL HIT IN DAY THREE OF STRIKES** — UKRAINE — Four killed
-   at the Oasis shopping centre in Kyiv; 33 civilians dead in three
-   days of Russian strikes. AP / CNN, 4 Dec 2026.
-2. **HUANG GRILLED ON CHINA CHIP TIES** — USA — Nvidia CEO Jensen
-   Huang grilled by the US Senate over an affair with an alleged
-   Chinese spy and chip diversions. Reuters, 4 Dec 2026.
-3. **EL NIÑO STRONGEST ON RECORD** — CLIMATE — WMO: the 2026/27 El
-   Niño is the strongest since modern records began in 1950; Pacific
-   seas 3.6°C above normal; peak due Dec–Jan. WMO / BBC, 3–4 Dec 2026.
-4. **BITCOIN TUMBLES 14% IN A DAY** — MARKETS — Bitcoin fell nearly
-   14% on 3 Dec; crypto market value below $2 trillion. Reuters, 4 Dec 2026.
-5. **INDIA PASSES WOMEN'S SEAT BILLS** — INDIA — Parliament passes
-   the Constitution (132nd Amendment) Bill, Delimitation Bill and UT
-   Laws Bill on women's reservation. Jagran Josh, 4 Dec 2026.
-6. **UAE QUITS SUDAN PEACE QUAD** — AFRICA — UAE withdraws from the
-   international grouping on the Sudan conflict. Jagran Josh, 4 Dec 2026.
-7. **UN SEEKS $2.8BN TO FIGHT HUNGER** — AFRICA — UN chief Guterres
-   appeals for $2.8bn against famine risk in the Horn of Africa.
-   Jagran Josh, 4 Dec 2026.
-8. **QUAKE 5.5 SHAKES TURKEY'S ÇORUM** — TURKEY — Magnitude 5.5
-   earthquake in Çorum province, disaster agency says. Jagran Josh, 4 Dec 2026.
-9. **GUKESH DRAWS, TRAILS SINDAROV 3–5** — EUROPE — Game 8 of the
-   World Chess Championship in Geneva drawn in 41 moves; Sindarov
-   leads 5–3 with six games left. Chess.com, 4 Dec 2026.
-10. **ABHISHEK'S 140 POWERS PUNJAB 326/7** — INDIA — Abhishek Sharma
-    smashes 140 off 52 balls (century in 38) in the Syed Mushtaq Ali
-    Trophy. myKhel, 4 Dec 2026.
+1. **KYIV MOURNS ITS DEAD** — UKRAINE — Kyiv declares Friday 4 Dec a
+   day of mourning for the victims of this week's daytime strikes.
+   BBC / Malay Mail, 4 Dec 2026.
+2. **TRUMP AT TSMC TODAY** — USA — Trump speaks at the TSMC
+   groundbreaking in Arizona, then at the Reagan National Defense
+   Forum in California. Reuters diary, 4 Dec 2026.
+3. **BITCOIN FALLS AGAIN** — MARKETS — Bitcoin $52,358, down 2.5% in
+   Asian trade after a 9% overnight plunge to a two-year low.
+   Reuters, 4 Dec 2026.
+4. **GUKESH DRAWS GAME 8** — EUROPE — 41-move draw; Sindarov leads
+   5–3 with six games left in Geneva. myKhel / Chess.com, 4 Dec 2026.
 
-## MIDDAY
+## DAWN — briefs
 
-11. **TRUMP AT TSMC GROUNDBREAKING TODAY** — USA — Trump to speak at
-    the TSMC groundbreaking in Arizona, then at the Reagan National
-    Defense Forum in California. Reuters, 4 Dec 2026.
-12. **SENATE PASSES EPSTEIN FILES BILL** — USA — Senate unanimously
-    passes the bill forcing release of more Epstein files; Trump's
-    signature uncertain. Reuters, 4 Dec 2026.
-13. **COURT SPLIT ON ASSAULT-RIFLE BANS** — USA — Supreme Court
-    justices signal scepticism towards bans on semiautomatic rifles.
-    Reuters / BBC, 4 Dec 2026.
-14. **MUSK: 2 SPACEX SHARES PER US CHILD** — USA — Musk pledges two
-    SpaceX shares for every US child in an $18bn AI charm offensive.
-    Reuters, 4 Dec 2026.
-15. **GOLD +1.9%, SILVER +3.5%** — MARKETS — Gold extends gains and
-    silver jumps as a Fed rate hike looms next week. Reuters, 4 Dec 2026.
-16. **JOBLESS CLAIMS AT 57½-YEAR LOW** — USA — Weekly jobless claims
-    drop to a 57½-year low; US labour market resilient. Reuters, 4 Dec 2026.
-17. **NORWAY OUSTS NOBEL PRIZE CHAIR** — EUROPE — Norway's ruling
-    party ousts the chair of the Nobel Peace Prize committee. BBC, 4 Dec 2026.
-18. **SMART GLASSES BANNED IN PARLIAMENT** — UK — Britain bans smart
-    glasses from Parliament over security concerns. BBC / Reuters, 4 Dec 2026.
-19. **EU BOARDS 'SHADOW FLEET' TANKER** — MIDDLE EAST — EU force
-    boards a suspected Russian 'shadow fleet' ship in the Arabian Sea.
-    BBC Verify, 4 Dec 2026.
-20. **ARGENTINA LOSES FALKLANDS OIL BID** — LATIN AMERICA —
-    Argentina's bid to stop Falklands oil drilling rejected. BBC, 4 Dec 2026.
-21. **HUAWEI GUILTY OF TRADE-SECRET THEFT** — ASIA — Huawei found
-    guilty of stealing US trade secrets, acquitted of racketeering.
-    BBC, 4 Dec 2026.
-22. **HUNDREDS FEARED DEAD OFF SENEGAL** — AFRICA — Confusion as
-    hundreds feared dead in a migrant boat incident off Mauritania.
-    BBC, 4 Dec 2026.
+5. **ASIAN SHARES RISE ON TECH RALLY** — MARKETS — MSCI Asia +1.1%;
+   Nikkei +0.7% (weekly +5.6%); Kospi +2.7%. Reuters, 4 Dec 2026.
+6. **DOLLAR AT 21-MONTH HIGH** — MARKETS — Dollar index 105.16;
+   sixth straight weekly gain. Reuters, 4 Dec 2026.
+7. **BRENT $93.13 AS OIL EDGES UP** — MARKETS — WTI $84.47 after a
+   2% overnight fall. Reuters, 4 Dec 2026.
+8. **NVIDIA −0.8%, AMD +7%** — MARKETS — Chip split as the AI rout
+   calms. Reuters, 4 Dec 2026.
+9. **MODI HAILS WOMEN'S BILLS** — INDIA — PM calls the passage a
+   milestone; Rajya Sabha passed the bills 177–65 on Thursday.
+   WebIndia123, 4 Dec 2026.
+10. **UAE QUITS SUDAN PEACE QUAD** — AFRICA — Emirates withdraws
+    from the grouping on the Sudan conflict. Jagran Josh, 4 Dec 2026
+    headlines roundup.
+11. **UN SEEKS $2.8BN TO FIGHT HUNGER** — AFRICA — Guterres appeals
+    for the Horn of Africa as famine risk grows. Jagran Josh,
+    4 Dec 2026 headlines roundup.
 
-## EVENING
+## MIDDAY — briefs
 
-23. **MICHAEL CAINE DIES AT 93** — UK — Two-time Oscar winner dies
-    at home in London on 1 Dec; tributes led by Christopher Nolan.
-    CNN / AP, 4 Dec 2026.
-24. **CALIFORNIA STORM FLOODS, RESCUES** — USA — 'Gnarly' storm
-    causes flash flooding and rescues across southern California.
-    BBC, 4 Dec 2026.
-25. **GAZA FLOODS: BOY DROWNS, 1,000S FLEE** — MIDDLE EAST — Boy
-    drowns and thousands displaced in Gaza as heavy rain floods camps.
-    BBC, 4 Dec 2026.
-26. **MERCOSUR SUMMIT OPENS IN MONTEVIDEO** — LATIN AMERICA —
-    Uruguay hosts the regional Mercosur summit. Reuters diary, 4 Dec 2026.
-27. **KING PHILIPPE IN LEBANON** — MIDDLE EAST — Belgium's King
-    Philippe visits Lebanon for talks with Aoun, Salam and Berri.
-    Reuters diary, 4 Dec 2026.
-28. **GAMBIA VOTES TOMORROW** — AFRICA — Gambian presidential
-    election set for Saturday 5 December. Reuters diary, 4 Dec 2026.
-29. **SPOTIFY WRAPPED IS OUT** — EUROPE — Spotify Wrapped: the year's
-    streaming stats land for 2026. BBC, 4 Dec 2026.
-30. **YAMAL OUT FOR A MONTH** — EUROPE — Lamine Yamal out for a month
-    with a hamstring injury. BBC, 4 Dec 2026.
-31. **POCHETTINO'S WORST START** — UK — Pochettino makes the worst
-    Manchester United start for 105 years. BBC, 4 Dec 2026.
-32. **AUDI WEIGHS $4BN US PLANT** — EUROPE — Audi and Volkswagen
-    boards to meet on the $4bn Georgia plant plan. Reuters, 4 Dec 2026.
+12. **US PAYROLLS DUE TODAY** — USA — November payrolls due Friday:
+    +90,000 jobs expected; unemployment 4.1%. Reuters, 4 Dec 2026.
+13. **FED HIKE LOCKED IN FOR DEC 8–9** — USA — 25bp priced in;
+    a 10% chance of a 50bp move. Reuters, 4 Dec 2026.
+14. **INDIA RATE DECISION TODAY** — INDIA — RBI decision due on
+    Friday. Reuters, 4 Dec 2026.
+15. **CANADA JOBS DUE TODAY** — USA — November jobs due Friday:
+    +20,000 expected. Reuters, 4 Dec 2026.
+16. **MICHIGAN SENTIMENT DUE** — USA — December consumer sentiment
+    prelim due Friday. Morningstar, 4 Dec 2026.
+17. **UK CONSTRUCTION PMI DUE** — EUROPE — November construction
+    PMI due Friday. Morningstar, 4 Dec 2026.
+18. **IPL AUCTION LIST SET** — INDIA — BCCI finalises the 282-player
+    shortlist for the Dec 16 auction in Goa. myKhel, 4 Dec 2026.
+19. **DELHI ROYALS WIN OPENER** — ASIA — Beat Punjab Titans by
+    4 wickets in the Super 90 League opener in Nairobi. IANS,
+    4 Dec 2026.
+20. **SAJAN PRAKASH SETS RECORD** — INDIA — 100m individual medley
+    national record 54.37 at the Short Course Worlds in Beijing.
+    myKhel, 4 Dec 2026.
+21. **MARSH RULES OUT TEST RETURN** — AUSTRALIA — Australia captain
+    focuses on white-ball cricket and the 2027 ODI World Cup.
+    myKhel, 4 Dec 2026.
+22. **KIM ENDS CHINA VISIT** — CHINA — North Korean leader wraps up
+    his state visit after meeting Xi Jinping. CareerIndia,
+    4 Dec 2026 headlines.
 
-## Stats strip (all from Reuters / WMO / AP, 3–4 Dec 2026)
+## EVENING — briefs
 
-- Bitcoin −14% in a day; crypto market below $2 trillion.
-- El Niño seas 3.6°C above normal (Dec–Feb average).
-- November 2026: first month 2.05°C above pre-industrial.
-- 33 killed in Kyiv in three days of strikes.
-- Chess: Sindarov leads Gukesh 5–3 after eight games.
-- Gold +1.9%, silver +3.5% in a day.
+23. **MENDIS TO LEAD SRI LANKA** — ASIA — Named captain for the
+    India tour, Dec 13–27. myKhel, 4 Dec 2026.
+24. **AARIT KAPIL, 11, EARNS IM NORM** — ASIA — Final International
+    Master norm in Funchal; 2575 performance rating. Chess.com,
+    4 Dec 2026.
+25. **INDIA A WOMEN BEAT ENGLAND A** — INDIA — Seal the unofficial
+    T20 series. India Today, 4 Dec 2026.
+26. **SHEORAN WINS RIFLE GOLD** — INDIA — Kusale takes bronze at the
+    national shooting championships. NDTV, 4 Dec 2026.
+27. **EAST BENGAL INTO QUARTERS** — ASIA — AFC Women's Champions
+    League knockouts; face Naegohyang next. Hindustan Times,
+    4 Dec 2026.
+28. **NAVY DAY OBSERVED** — INDIA — India marks Navy Day, honouring
+    the 1971 Operation Trident. CareerIndia, 4 Dec 2026.
+29. **KING PHILIPPE IN LEBANON** — MIDDLE EAST — Talks with Aoun
+    and Salam. Reuters diary, 4 Dec 2026.
+30. **MERCOSUR SUMMIT OPENS** — LATIN AMERICA — Summit opens in
+    Uruguay. Reuters diary, 4 Dec 2026.
+31. **GAMBIA VOTES TOMORROW** — AFRICA — Presidential poll set for
+    Saturday. Reuters diary, 4 Dec 2026.
+32. **QUAKE 5.5 SHAKES TURKEY'S ÇORUM** — TURKEY — Magnitude 5.5
+    earthquake in Çorum province, disaster agency says. Jagran Josh,
+    4 Dec 2026 headlines roundup.
+
+## Stats strip (Reuters, 4 Dec 2026)
+
+- Bitcoin $52,358 on Friday (after a 9% overnight plunge).
+- Dollar index 105.16, a 21-month high.
+- Kospi +2.7% on Friday; Nikkei +5.6% for the week.
+- Brent $93.13 a barrel.
+- November payrolls expected +90,000.
+
+## Day in numbers (all 4 Dec 2026)
+
+- 5–3 Sindarov leads Gukesh; 41 moves, Game 8.
+- 282 players on the IPL 2027 auction shortlist.
+- 54.37 seconds, Sajan Prakash's 100m IM record.
+- 177–65 Rajya Sabha vote on the women's bills.
+- 5.5 magnitude, Çorum quake.
 
 ## Regions (12)
 
-UKRAINE · USA · CLIMATE · MARKETS · INDIA · AFRICA · TURKEY · EUROPE ·
-UK · MIDDLE EAST · LATIN AMERICA · ASIA
+UKRAINE · USA · MARKETS · EUROPE · INDIA · AFRICA · ASIA · AUSTRALIA ·
+CHINA · MIDDLE EAST · LATIN AMERICA · TURKEY
