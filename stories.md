@@ -76,7 +76,14 @@ this run (Reuters, 4 Dec).
     myKhel, 4 Dec 2026.
 22. **KIM ENDS CHINA VISIT** — CHINA — North Korean leader wraps up
     his state visit after meeting Xi Jinping. CareerIndia,
-    4 Dec 2026 headlines.
+    4 Dec 2026 headlines. **v7 VERIFIED to 2+ outlets:** Reuters
+    (SEOUL, Dec 4): "Kim crossed the border into North Korea at dawn
+    aboard his private train after leaving the Chinese port city of
+    Tianjin on Thursday, KCNA said"; Korea JoongAng Daily (published
+    2026-12-03T23:41Z, "returned home Friday"): Kim returned home
+    Friday after meeting Xi and touring industrial sites in Tianjin,
+    seen off at Tianjin railway station by Wang Huning. Also CNA /
+    redhot.sg, Dec 4. → PROMOTED to v7 lead 2. Badge OFFICIAL (KCNA).
 
 ## EVENING — briefs
 
@@ -126,7 +133,75 @@ this run (Reuters, 4 Dec).
 UKRAINE · USA · MARKETS · EUROPE · INDIA · ASIA · AUSTRALIA ·
 CHINA · MIDDLE EAST · LATIN AMERICA · TURKEY · AFRICA
 
-## v6 selection (4 Dec 2026, broadsheet port of NI03 v18)
+32. **QUAKE 5.5 SHAKES TURKEY'S ÇORUM** — TURKEY — Magnitude 5.5
+    earthquake in Çorum province, disaster agency says. Jagran Josh,
+    4 Dec 2026 headlines roundup. **v7 CORRECTION — WRONG DATE:**
+    the quake struck Thursday 3 Dec at 15:01 local (12:01 UTC),
+    İskilip district, AFAD; Reuters ("Magnitude 5.5 earthquake
+    strikes central Turkey, AFAD says", 3 Dec) and Xinhua (Dec 3)
+    confirm. The 4-Dec roundup republished a 3-Dec event. → DROPPED
+    from v7 pictured cards; carried in the DATE CHECK strip instead.
+
+## v7 additions (verified this run, 4 Dec 2026)
+
+33. **FALCON 9 LAUNCHES CHORUS RADAR PAIR** — SPACE — SpaceX Falcon 9
+    to launch two Canadian MDA CHORUS radar-imaging satellites from
+    Cape Canaveral; liftoff 7:55 a.m. EST (12:55 UTC), 29-minute
+    window. Spaceflight Now, 4 Dec 2026; Florida Today, 4 Dec 2026.
+    → brief 17. Also a timeline beat (12:55 UTC).
+34. **KOREA FINES 15 FOREIGN AIRLINES** — ASIA — Transport ministry
+    fines 15 foreign airlines 2 million won ($1,514) each for
+    violating total airfare disclosure rules, after inspecting 308
+    businesses. Yonhap, 4 Dec 2026 (Korea JoongAng Daily, 4 Dec).
+    → brief 18.
+35. **YOON JAIL TERM CUT TO 23 YEARS** — ASIA — South Korean appeals
+    court on Friday reduces former President Yoon Suk Yeol's prison
+    sentence to 23 years in the North Korea drone case. Reuters /
+    Yonhap, 4 Dec 2026. → brief 19.
+
+## DATE CHECK — verified wrong-date items (v7 strip)
+
+Each item below is dated 3 Dec or earlier by a named outlet; each
+was verified independently this run (not copied from any rival page):
+
+1. **Çorum quake M5.5 (3 Dec)** — AFAD / Reuters, 3 Dec 2026.
+   Struck 15:01 local; our own v6 carried it as a 4-Dec story.
+2. **Huang Senate hearing (3 Dec)** — USA Today / Le Monde, 3 Dec
+   2026. Nvidia CEO grilled for three hours by the Senate Banking
+   Committee on chips reaching China.
+3. **Gaza tent flood death (2 Dec)** — Quds News Network, 3 Dec
+   2026; BBC, 3 Dec 2026. Five-year-old Samir al-Najjar drowned
+   Wednesday 2 Dec in a rain-filled pond near Khan Younis.
+4. **Boko Haram attack, 9 killed (2 Dec)** — Reuters, 3 Dec 2026
+   (dateline Dec 3: "killed on Wednesday"). IED on the
+   Gamboru Ngala–Maiduguri road, Borno State.
+
+Rejected as a brief candidate: **kaitiakitanga "most beautiful word"**
+— announced 25 Aug 2026 (UNESCO / Babbel), not 4 Dec. Left out.
+
+## v7 selection (4 Dec 2026)
+
+32 kept = 13 pictured + 19 brief. Quake dropped (wrong date — see
+above); Michigan sentiment (#16) and UK construction PMI (#17) still
+dropped (routine data-due, no outcome). Kim (#22) promoted to lead 2.
+
+Pictured 13 (v7 numbering): 1 Kyiv mourns (LEAD, scene, brightened) ·
+2 Kim rides home at dawn (LEAD, train scene, NEW) · 3 Bitcoin falls
+again (LEAD, chart on cream) · 4 Trump at TSMC (medium, fab scene
+redrawn warm) · 5 SoftBank whipsaws −10.3% (chart) · 6 Gukesh draws
+Game 8 (scene) · 7 Rupiah record low (chart) · 8 Gold eases $3,689
+(chart on cream) · 9 Adani top court (scene) · 10 Asian shares rise
+(chart, cream) · 11 Dollar 21-month high (chart on cream) ·
+12 Brent $93.13 (scene) · 13 Sajan Prakash record (scene).
+
+Briefs 19: the v6 16 + Falcon 9 CHORUS launch + Korea fines 15
+airlines + Yoon jail term cut to 23 years.
+
+Timeline strip (5 beats, all verified timed facts): DAWN Kim crosses
+home by train (KCNA) · 12:55 UTC Falcon 9 CHORUS launch window opens
+(Spaceflight Now) · 13:30 UTC US Nov jobs report due (Reuters) ·
+DAYTIME Trump at TSMC, then Reagan Forum (Reuters diary) · SATURDAY
+Gambia presidential poll set for Saturday (Reuters diary).
 
 29 kept = 13 pictured + 16 brief. 3 dropped from the 32-pool:
 - #16 Michigan sentiment due — routine data-due, no outcome.

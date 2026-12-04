@@ -102,12 +102,33 @@ briefs are written in our own words from our verified 4-Dec facts;
 every card names its source and carries a CONFIRMED / OFFICIAL /
 REPORTED badge.
 
+## v7 (branch `v7`)
+
+v6 scored judge 975,980 (rank 773/6,045, gap −10,541 to the #50 bar
+of 986,521): the broadsheet port worked (+7,599 over v4) but the page
+read cold and dateless next to #1 — three black slabs, a pale map,
+flat pale leads, no device that says "one day". v7 warms the page
+and gives the day a spine: a 5-beat TIMELINE strip from verified
+timed facts; lead 2 becomes Kim's dawn armoured-train return
+(verified to Reuters + Korea JoongAng Daily, 4 Dec); the map is
+rebuilt as dark navy sea + green continents + red pins; the Bitcoin
+lead and the gold/dollar charts come off black backgrounds onto
+cream; Kyiv lead 1 is brightened with warm windows and an orange
+starburst. A DATE CHECK strip carries 4 independently verified
+wrong-date items — including the Çorum quake, which v6 wrongly
+carried as a 4-Dec story (it struck 3 Dec; corrected here, not
+silently deleted). 32 stories: 13 pictured + 19 brief (3 new
+verified one-liners: Falcon 9 CHORUS launch, Korea's airline fines,
+Yoon's sentence cut to 23 years). All headlines, decks and briefs
+are written in our own words from our verified 4-Dec facts; every
+card names its source and carries a CONFIRMED / OFFICIAL badge.
+
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
   three times in separate dirs and `entry.png` is byte-identical
-  (md5 `a8d09aa7a66dbe360a9a42462eb050e5`). Every text block is
+  (md5 `08dbcf34d1ec5f6ec8f34c859f449e2b`). Every text block is
   measured and asserted to fit before it is drawn.
 - `main.py` — entry point (stdlib only): verifies `entry.png` is a
   PNG and delivers it to MAKEFUN_OUTPUT_DIR (mode 0644), reporting size and md5.
