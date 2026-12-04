@@ -105,8 +105,8 @@ DAWN_BRIEFS = [
      "WTI $84.47 after a 2% overnight fall.", None),
     (8, "MARKETS", "NVIDIA -0.8%, AMD +7%",
      "Chip split as the AI rout calms.", None),
-    (9, "INDIA", "MODI HAILS WOMEN'S BILLS",
-     "PM calls it a milestone; 177-65 vote.", "parliament"),
+    (9, "INDIA", "TOP COURT BACKS ADANI SLUM BID",
+     "Rejects challenge to Mumbai slum rebuild.", "court"),
     (10, "AFRICA", "UAE QUITS SUDAN PEACE QUAD",
      "Emirates quits, citing splits over peace.", None),
     (11, "AFRICA", "UN SEEKS $2.8BN TO FIGHT HUNGER",
@@ -175,7 +175,7 @@ NUMBERS = [
     ("41", "MOVES, GAME 8"),
     ("282", "IPL AUCTION SHORTLIST"),
     ("54.37", "SAJAN'S RECORD TIME"),
-    ("177-65", "RAJYA SABHA VOTES"),
+    ("25BP", "FED HIKE PRICED IN"),
     ("5.5", "TURKEY QUAKE"),
 ]
 
@@ -391,24 +391,23 @@ def scene_dollar(d, x, y, w, h):
                anchor="mm")
 
 
-def scene_parliament(d, x, y, w, h):
-    """Indian parliament: pale sky, domed block, columns, tricolour."""
-    _sky(d, x, y, w, h, (186, 214, 236), (228, 234, 240))
-    lawn = y + h - 10
-    d.rectangle([x, lawn, x + w - 1, y + h - 1], fill=(110, 150, 88))
+def scene_court(d, x, y, w, h):
+    """Supreme Court: pale sky, pediment, columns, steps."""
+    _sky(d, x, y, w, h, (200, 214, 232), (232, 236, 240))
+    base = y + h - 8
+    d.rectangle([x, base, x + w - 1, y + h - 1], fill=(150, 146, 138))
     cx = x + w // 2
-    d.polygon([(cx - 52, lawn - 24), (cx, lawn - 38), (cx + 52, lawn - 24)],
-              fill=(196, 164, 120), outline=(140, 110, 72))
-    d.rectangle([cx - 52, lawn - 24, cx + 52, lawn], fill=(214, 186, 142))
-    for col in range(cx - 46, cx + 47, 13):
-        d.rectangle([col, lawn - 20, col + 5, lawn - 3], fill=(160, 130, 88))
-    d.rectangle([cx - 6, lawn - 34, cx + 6, lawn - 24], fill=(120, 96, 64))
-    px = x + w - 24
-    d.rectangle([px, y + 6, px + 2, lawn], fill=(90, 86, 76))
-    d.rectangle([px + 2, y + 6, px + 20, y + 11], fill=(255, 153, 51))
-    d.rectangle([px + 2, y + 11, px + 20, y + 16], fill=(255, 255, 255))
-    d.rectangle([px + 2, y + 16, px + 20, y + 21], fill=(19, 136, 8))
-    d.ellipse([px + 9, y + 11, px + 13, y + 15], fill=(6, 62, 140))
+    d.polygon([(cx - 56, base - 26), (cx, base - 42), (cx + 56, base - 26)],
+              fill=(216, 208, 192), outline=(150, 142, 126))
+    d.rectangle([cx - 56, base - 26, cx + 56, base - 8],
+                fill=(232, 226, 210))
+    for col in range(cx - 48, cx + 49, 14):
+        d.rectangle([col, base - 24, col + 6, base - 8],
+                    fill=(180, 172, 156))
+    d.rectangle([cx - 60, base - 8, cx + 60, base - 4],
+                fill=(196, 188, 172))
+    d.rectangle([cx - 64, base - 4, cx + 64, base],
+                fill=(176, 168, 152))
 
 
 def scene_gavel(d, x, y, w, h):
@@ -585,7 +584,7 @@ SCENES = {
     "chess": scene_chess,
     "chart_up": scene_chart_up,
     "dollar": scene_dollar,
-    "parliament": scene_parliament,
+    "court": scene_court,
     "gavel": scene_gavel,
     "cricket": scene_cricket,
     "swim": scene_swim,
@@ -758,8 +757,8 @@ def draw_footer(d, y):
     d.text((MX, y + 13),
            "Sources: Reuters \u00b7 myKhel \u00b7 IANS \u00b7 Jagran Josh "
            "\u00b7 Chess.com \u00b7 India Today \u00b7 NDTV \u00b7 Hindustan "
-           "Times \u00b7 CareerIndia \u00b7 Malay Mail \u00b7 Morningstar "
-           "\u00b7 WebIndia123. Figures as reported; no story invented.",
+           "Times \u00b7 CareerIndia \u00b7 Malay Mail \u00b7 Morningstar. "
+           "Figures as reported; no story invented.",
            font=sans(8), fill=MUTED)
     return y + 22
 

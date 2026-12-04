@@ -53,7 +53,7 @@ outlets (Reuters Friday markets, the Reuters 4-Dec diary, myKhel /
 IANS 4-Dec sports results), plus 13 redrawn, richer scenes — a
 mourning skyline with candles, a TSMC fab with crane, a falling
 bitcoin chart, a chess close-up, a rising-markets chart, a dollar
-bill, parliament, an auction gavel, cricket, a swimmer, the Great
+bill, a courthouse, an auction gavel, cricket, a swimmer, the Great
 Wall, a warship and a cedar. Four leads this time; every headline is
 fitted by measurement and widow-free by construction.
 

@@ -33,9 +33,9 @@ Reuters diary. Jagran Josh items are per its 4 Dec headlines roundup.
    2% overnight fall. Reuters, 4 Dec 2026.
 8. **NVIDIA −0.8%, AMD +7%** — MARKETS — Chip split as the AI rout
    calms. Reuters, 4 Dec 2026.
-9. **MODI HAILS WOMEN'S BILLS** — INDIA — PM calls the passage a
-   milestone; Rajya Sabha passed the bills 177–65 on Thursday.
-   WebIndia123, 4 Dec 2026.
+9. **TOP COURT BACKS ADANI SLUM BID** — INDIA — India's top court
+   on Friday rejected a challenge to Adani's winning bid to redevelop
+   one of Asia's largest slums in Mumbai. Reuters, 4 Dec 2026.
 10. **UAE QUITS SUDAN PEACE QUAD** — AFRICA — Emirates withdraws
     from the grouping on the Sudan conflict. Jagran Josh, 4 Dec 2026
     headlines roundup.
@@ -111,7 +111,7 @@ Reuters diary. Jagran Josh items are per its 4 Dec headlines roundup.
 - 5–3 Sindarov leads Gukesh; 41 moves, Game 8.
 - 282 players on the IPL 2027 auction shortlist.
 - 54.37 seconds, Sajan Prakash's 100m IM record.
-- 177–65 Rajya Sabha vote on the women's bills.
+- 25bp Fed hike priced in for the Dec 8–9 meeting.
 - 5.5 magnitude, Çorum quake.
 
 ## Regions (12)
