@@ -7,8 +7,9 @@
 Entry for the [make.fun bounty "Sum up 4 December's world news in one image"](https://make.fun/bounty/news-image-20261204) ($100 in USDC).
 
 A newspaper-front-page image summing up Friday 4 December 2026 as a
-**day timeline: 32 verified stories, 12 regions, 13 drawn scenes**
-(4 pictured leads + 9 pictured briefs; 19 text-only brief cards).
+**broadsheet front page: 29 verified stories, 12 regions, 13 drawn
+scenes** (3 big leads + 10 medium cards; 16 stories in brief; pin map
+1–13; FRIDAY IN NUMBERS strip; footer legend).
 
 ## The day
 
@@ -79,12 +80,34 @@ lead cards, 66px lead scenes, 55px brief scenes, stats strip, DAY IN
 NUMBERS strip, DATE CHECK footer; every headline fitted by
 measurement and widow-free by construction.
 
+## v6 (branch `v6`)
+
+v5 scored judge 967,812 (rank 1,698/5,651, gap −18,246 to the #50 bar
+of 986,058): five versions shuffling the same day-timeline geometry
+landed 954–968 while the bar sits at ~986. v6 is a genuine
+step-change in SYSTEM, not another shuffle: it ports the broadsheet
+system our NI03 v18 proved (984,521, 12/12 clean sweep, rank 247) —
+navy masthead, FRIDAY IN NUMBERS strip, 3 big leads, 2×5 medium
+cards, pin map + 16 IN BRIEF, footer legend — onto the 4-Dec pool.
+The three hardest facts lead (Kyiv mourns, Trump at TSMC, Bitcoin's
+9% plunge); SoftBank's whipsaw, the rupiah's record low, gold, Asian
+shares and the dollar become honest data charts built only from
+verified numbers; Gukesh, Adani, Sajan and the Çorum quake carry
+literal drawn scenes. 29 stories: the 3 weakest of the 32-pool are
+dropped (Michigan sentiment and UK construction PMI — routine
+data-due items with no outcome; Kim's China visit — thinnest
+verification, single roundup pin). The EXCLUDED strip is omitted: the
+pool carries no verified wrong-date items. All headlines, decks and
+briefs are written in our own words from our verified 4-Dec facts;
+every card names its source and carries a CONFIRMED / OFFICIAL /
+REPORTED badge.
+
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
   three times in separate dirs and `entry.png` is byte-identical
-  (md5 `b7cb6bbaab959364fa39be6893e0c93a`). Every text block is
+  (md5 `a8d09aa7a66dbe360a9a42462eb050e5`). Every text block is
   measured and asserted to fit before it is drawn.
 - `main.py` — entry point (stdlib only): verifies `entry.png` is a
   PNG and delivers it to MAKEFUN_OUTPUT_DIR (mode 0644), reporting size and md5.

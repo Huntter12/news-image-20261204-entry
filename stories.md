@@ -125,3 +125,29 @@ this run (Reuters, 4 Dec).
 
 UKRAINE · USA · MARKETS · EUROPE · INDIA · ASIA · AUSTRALIA ·
 CHINA · MIDDLE EAST · LATIN AMERICA · TURKEY · AFRICA
+
+## v6 selection (4 Dec 2026, broadsheet port of NI03 v18)
+
+29 kept = 13 pictured + 16 brief. 3 dropped from the 32-pool:
+- #16 Michigan sentiment due — routine data-due, no outcome.
+- #17 UK construction PMI due — routine data-due, no outcome.
+- #22 Kim ends China visit — thinnest verification (single
+  CareerIndia roundup pin); duplicates the diplomacy theme.
+
+Pictured 13 (v6 numbering): 1 Kyiv mourns (LEAD, scene) · 2 Trump at
+TSMC (LEAD, scene) · 3 Bitcoin falls again (LEAD, chart) · 4 SoftBank
+whipsaws −10.3% (chart) · 5 Gukesh draws Game 8 (scene) · 6 Rupiah
+record low (chart) · 7 Gold eases $3,689 (chart) · 8 Top court backs
+Adani slum bid (scene) · 9 Asian shares rise (chart) · 10 Dollar
+21-month high (chart) · 11 Brent $93.13 (scene) · 12 Sajan Prakash
+record (scene) · 13 Quake 5.5 Çorum (scene).
+
+Briefs 16: NVIDIA/AMD chip split · US payrolls due · Fed hike locked
+in · India rate decision · IPL auction list · Delhi Royals win ·
+Marsh rules out Test return · Mendis to lead Sri Lanka · Aarit Kapil
+IM norm · India A women beat England A · Sheoran rifle gold ·
+East Bengal into quarters · Navy Day observed · King Philippe in
+Lebanon · Mercosur summit opens · Gambia votes tomorrow.
+
+EXCLUDED strip: OMITTED — the pool carries no verified wrong-date
+items; no REJECTED section exists in this file.
