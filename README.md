@@ -62,7 +62,7 @@ fitted by measurement and widow-free by construction.
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
   three times in separate dirs and `entry.png` is byte-identical
-  (md5 `f1a700c19bb8544eb0272fe11c91e083`). Every text block is
+  (md5 `dcfeab7d0e1a59a420511901fb9df123`). Every text block is
   measured and asserted to fit before it is drawn.
 - `main.py` — entry point (stdlib only): verifies `entry.png` is a
   PNG and delivers it to MAKEFUN_OUTPUT_DIR (mode 0644), reporting size and md5.
