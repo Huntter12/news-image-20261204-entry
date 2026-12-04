@@ -344,3 +344,128 @@ Map pins (v8): 1 Kyiv · 2 Kim/Korea (nudged) · 3 Hormuz · 4 Arizona ·
 5 Tokyo · 6 Geneva · 7 Jakarta · 8 Gold (global) · 9 Mumbai ·
 10 China coast · 11 Dollar (global/US) · 12 Brent/Middle East ·
 13 Bitcoin (global, Atlantic).
+
+## v9 additions (verified this run, 4 Dec 2026)
+
+All 8 world-story candidates verified independently to 2+ named
+outlets. Dating discipline, stated honestly for each: an item whose
+EVENT fell on 3 Dec is carried only where the NEWS (announcement /
+ruling / report) is a 4-Dec event, and the deck never claims a wrong
+occurrence date. This follows the Kim precedent (Korea JoongAng Daily
+published 2026-12-03T23:41Z = 4 Dec KST) and the series' "any time
+zone" rule; it differs from the Çorum quake case, where the event
+itself was the story and was dated 3 Dec.
+
+41. **ITALY GENERAL STRIKE HALTS TRAINS** — ITALY — 24-hour general
+    strike on Friday 4 Dec called by grassroots unions (CUB, SGB,
+    SI-Cobas, USB Lavoro Privato); rail 21:00 Thu 3 Dec–21:00 Fri
+    4 Dec, flights all day, urban transit, schools and health hit;
+    marches in 11 cities. Sky TG24, 3–4 Dec ("trains, planes, and
+    schools halted") + Il Fatto Quotidiano (via pollar.news) + US
+    Embassy travel advisory (via Candorium). → PROMOTED to v9 card 4.
+    Badge OFFICIAL.
+42. **SYDNEY HEATWAVE 40–41°C** — AUSTRALIA — First major heatwave
+    of summer: Sydney forecast 39°C, western suburbs 40–41°C, total
+    fire bans across Greater Sydney, libraries open late as cooling
+    hubs. Reuters, SYDNEY Dec 4 + Malay Mail, 4 Dec 12:43 ("Sydney
+    hits 40°C") + Sydney Morning Herald, 4 Dec 07:44 (BoM: "many of
+    the suburbs could get 40 or 41 degrees"). → PROMOTED to v9 card 5.
+    Badge OFFICIAL (Bureau of Meteorology).
+43. **WOOLWORTHS "PRICES DROPPED" RULED MISLEADING** — AUSTRALIA —
+    Federal Court of Australia, Friday 4 Dec: Woolworths misled
+    consumers with "Prices Dropped" tickets on 12 sample products
+    (266 products in the ACCC case); the discounts were not genuine
+    because the "was" price had not stood for a reasonable period
+    (~12 weeks). Reuters, SYDNEY Dec 4 + CHOICE, 4 Dec 2026 + ABC
+    (via Mediaweek). → PROMOTED to v9 card 6. Badge OFFICIAL.
+44. **ENGLAND FLU: 3,834 IN BEDS A DAY** — UNITED KINGDOM — NHS
+    England figures show an average of 3,834 flu patients in hospital
+    beds each day last week (139 in critical care) — the highest ever
+    for this time of year, double last year's 1,717. NHS England
+    (figures published Thu 3 Dec) + The Times, 4 Dec ("'Hard and
+    early' flu…") + PA wire, 4 Dec (Leigh Journal et al.). Dating
+    note: figures published 3 Dec, news wave 4 Dec — deck says "NHS
+    figures show…" and "last week". → PROMOTED to v9 card 7. Badge
+    OFFICIAL (NHS).
+45. **BOLTON FACES SENTENCING TODAY** — USA — Former national
+    security adviser John Bolton due to be sentenced Friday 4 Dec,
+    9:30 a.m. EST (14:30 UTC), Greenbelt, Maryland, after pleading
+    guilty in June to retaining classified material; prosecutors seek
+    5 years + $2.25m fine. Reuters, 4 Dec + CNN, 4 Dec + Al Jazeera.
+    (Already v8 pool #37, Reuters; second and third outlets added
+    this run.) Outcome not known at build time — deck says "faces
+    sentencing today". → PROMOTED to v9 card 8. Badge OFFICIAL.
+46. **GONZÁLEZ RETURNS FROM EXILE** — VENEZUELA — Edmundo González,
+    widely recognised as winner of the July 2024 presidential
+    election, landed outside Caracas on a flight from Spain, ending
+    27 months in exile since September 2024; welcomed by crowds with
+    María Corina Machado. AP, 4 Dec 01:32 EST + AFP, Caracas Dec 4
+    + El País. Dating note: landing Thu 3 Dec evening Caracas time
+    = Fri 4 Dec UTC — counts under the "any time zone" rule.
+    → PROMOTED to v9 card 9. Badge CONFIRMED.
+47. **EUROPE WEATHER BILL €112BN** — EUROPE — Study in
+    Communications Earth & Environment (Univ. Mannheim + ECB):
+    summer 2026 heatwaves, drought and floods to cost the EU €112bn
+    in 2026 (0.66% of GVA), rising to €304bn by 2030. Le Monde,
+    4 Dec + Wall Street Journal, 4 Dec ("published Thursday") +
+    Nature press release, 4 Dec. Dating note: study published Thu
+    3 Dec, news wave 4 Dec — deck says "a study out this week
+    puts…". → PROMOTED to v9 card 10. Badge OFFICIAL.
+48. **UN CONDEMNS DARFUR DRONE HIT** — SUDAN — Drone hit a
+    humanitarian guesthouse in Nyala, South Darfur, overnight 2–3 Dec
+    with UN/NGO staff inside (none hurt); UN Resident Coordinator
+    Denise Brown statement 3 Dec; Secretary-General Guterres
+    condemned the strike and called for accountability. UN News +
+    ReliefWeb (UN statement, 3 Dec) + Al Jazeera. Dating note: the
+    STRIKE was overnight 2–3 Dec; the story is the
+    CONDEMNATION, issued 3 Dec and reported 4 Dec — headlined as
+    such, never as a 4-Dec strike. → BRIEF in v9 (all 13 card slots
+    are taken by the 7 promotions + 3 leads + 3 keepers; the Darfur
+    condemnation displaces the weakest brief, Navy Day — see
+    selection below). Badge OFFICIAL (UN).
+
+## v9 selection (4 Dec 2026)
+
+32 kept = 13 pictured + 19 brief. FULL REBALANCE: 0 market cards of
+13 (see run log for the justification — H9(a)'s 7 promotions + 3
+leads + 3 non-market keepers fill all 13 slots, and #1 at 990,690
+carries ~1 market-ish card). All 7 market stories stay on the page
+as briefs; nothing verified is deleted.
+
+Pictured 13 (v9 numbering): 1 Kyiv mourns (LEAD, scene brightened:
+dawn skyline + candles) · 2 Kim dawn train (LEAD) · 3 Hormuz tankers
+(LEAD, CLAIM) · 4 Italy general strike (NEW) · 5 Sydney heatwave
+(NEW) · 6 Woolworths ruling (NEW) · 7 England flu (NEW) ·
+8 Bolton sentencing (NEW) · 9 González returns (NEW) · 10 Europe
+€112bn weather bill (NEW) · 11 Chess Game 8 (keep) · 12 Adani top
+court (keep) · 13 Trump at TSMC (keep).
+
+Briefs 19: the v8 19 minus 8 outs (RBI decision; Delhi Royals win;
+Mendis captaincy; Aarit Kapil IM norm; India A women T20; Sheoran
+rifle gold; East Bengal AFC; Navy Day — ceremonial, weakest news
+value) plus 7 demoted market stories in (Bitcoin 9% plunge $52,358;
+SoftBank whipsaw −10.3%; rupiah record 18,437; gold $3,689; dollar
+105.16; Brent $93.13; Asian shares tech rally) plus the Darfur UN
+condemnation as a brief. KEPT briefs: Nvidia/AMD chip split;
+payrolls due; Fed hike priced in; IPL 282-player shortlist; Sajan
+record 54.37; King Philippe in Lebanon; Mercosur opens; Gambia poll;
+Falcon 9 CHORUS; Korea fines 15 airlines; Yoon jail term 23 years.
+
+Numbers strip (1 market number of 6): 13+ dead in Kyiv · 40–41°C
+Sydney heat peak · 3,834 flu patients in beds · €112bn Europe
+weather cost · 5–3 Sindarov leads Gukesh · $52,358 Bitcoin.
+
+Timeline — labelled day arc (6 beats, all verified): DAWN Kim
+crosses home by train · MORNING Italy strike halts trains · 13:30
+UTC US jobs report due · AFTERNOON 14:30 UTC Bolton sentencing ·
+19:10 UTC Trump at TSMC · TONIGHT 20:02 UTC Falcon 9 NROL-132
+lifts off.
+
+DATE CHECK (9 items): unchanged from v8. Spot-checked this run:
+Nepal 3,915 declared dead (3 Dec) — CNN / AFP / AP, all 3 Dec;
+Çorum quake M5.5 (3 Dec) — stands on the v7 record (AFAD / Reuters).
+
+Map pins (v9): 1 Kyiv · 2 Korea (nudged) · 3 Hormuz · 4 Italy ·
+5 Sydney · 6 Woolworths/Melbourne · 7 England (nudged) ·
+8 Maryland · 9 Caracas · 10 Europe (nudged) · 11 Geneva ·
+12 Mumbai · 13 Arizona.

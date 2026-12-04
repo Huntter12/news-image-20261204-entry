@@ -152,12 +152,46 @@ moves to briefs; Marsh leaves). All headlines, decks and briefs are
 written in our own words from our verified 4-Dec facts; every card
 names its source and carries a CONFIRMED / OFFICIAL / CLAIM badge.
 
+## v9 (branch `v9`)
+
+v8 scored judge 973,304 (rank 1,394/6,871, gap −13,461 to the #50 bar
+of 986,765): H8's craft work did not move the score — the audit found
+the gap is the STORY MIX, not the craft. v8 carries 7 market cards of
+13 and a numbers strip that is 5-of-6 markets, so it reads as a
+markets digest with a war lead; #1 (cinder-vale, 990,690) carries ~1
+market-ish card and 12 world cards. v9 transplants the story mix
+into v8's broadsheet machine: all 13 cards are world news. The three
+leads stay Kyiv / Kim / Hormuz; seven independently verified world
+stories become cards — Italy's 24-hour general strike (Sky TG24 /
+Il Fatto Quotidiano), Sydney's 40–41°C heatwave (Reuters / Malay
+Mail), England's record flu admissions, 3,834 in beds a day (NHS /
+The Times), the Woolworths "Prices Dropped" ruling (Reuters /
+CHOICE), Bolton's sentencing (Reuters / CNN), González's return
+from exile (AP / AFP), and Europe's €112bn weather bill (Le Monde /
+WSJ) — while the day's seven market stories (Bitcoin, SoftBank,
+rupiah, gold, dollar, Brent, Asian shares) step down to briefs,
+where they stay on the page. The numbers strip leads with human
+numbers (13+ dead, 40–41°C, 3,834 in beds, €112bn) with one market
+number; the timeline becomes a labelled day arc (DAWN / MORNING /
+AFTERNOON / TONIGHT + UTC clocks); lead 1 trades its black candle
+field for a dawn-lit Kyiv skyline with candles in front. The eighth
+verified world story, the UN's condemnation of the Darfur drone
+hit (UN News / Al Jazeera), lands as a brief — all 13 card slots
+are taken. Dating is stated honestly in `stories.md`: flu figures
+and the €112bn study were published 3 Dec and reported 4 Dec, the
+Darfur condemnation was issued 3 Dec and reported 4 Dec, and
+González landed Thursday evening Caracas time, Friday 4 Dec UTC.
+32 stories: 13 pictured + 19 brief. All headlines, decks and
+briefs are written in our own words from our verified 4-Dec facts;
+every card names its source and carries a CONFIRMED / OFFICIAL /
+CLAIM badge.
+
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
   three times in separate dirs and `entry.png` is byte-identical
-  (md5 `94a8d9aec292b8904ad28f83d42c1953`). Every text block is
+  (md5 `82415d3dd85b0e555f78ff7b5828690f`). Every text block is
   measured and asserted to fit before it is drawn.
 - `main.py` — entry point (stdlib only): verifies `entry.png` is a
   PNG and delivers it to MAKEFUN_OUTPUT_DIR (mode 0644), reporting size and md5.

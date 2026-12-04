@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
-"""news-image-20261204 v8 — "The World in One Day" front-page renderer.
+"""news-image-20261204 v9 — "The World in One Day" front-page renderer.
 
-H8: "Finish the illustration job and sharpen the newspaper signals."
-v7 proved the warm broadsheet system (+1,682, best in series) but its
-ceiling is structural: three bare-line cards, a poster-like masthead,
-confusing superscript numerals, a thin DATE CHECK. v8 fixes the exact
-gaps the parent's side-by-side audit found against #1 (cinder-vale,
-990,690) and #50 (northpeak, 986,499): (a) ALL 13 cards get a drawn
-scene — lead 3 becomes the Hormuz tanker at orange sunset (CLAIM
-badge; verified to Reuters + Al Jazeera, 4 Dec), Bitcoin drops to a
-medium card with a drawn sinking-coin scene, rupiah and dollar get
-drawn scenes, and the SoftBank/gold/Asia charts are embedded inside
-drawn scenes instead of bare lines; (b) masthead title in a proper
-newspaper serif (Noto Serif Display Black); (c) numbers strip drops
-the red superscript numerals; (d) DATE CHECK grows 4 -> 9 with
-independently verified wrong-date items; (e) timeline becomes 6
-beats, every beat clock-timed in UTC, all verified; (f) everything
-that worked in v7 stays — warm leads, dark navy/green map, 32
-stories (13 pictured + 19 briefs), footer legend. All scenes drawn
-in code (no AI images, no network at runtime). Deterministic: same
-input -> byte-identical entry.png.
+H9: "Rebalance the page from a markets digest to a world-news
+broadsheet, keeping v8's craft." v8 proved the craft (13/13 drawn
+scenes, serif masthead, DATE CHECK 9, 6-beat timeline) but the audit
+found the mix is the gap: 7 of its 13 cards are markets/finance and
+its numbers strip is 5-of-6 markets, while #1 (cinder-vale, 990,690)
+carries ~1 market-ish card and 12 world cards. v9 transplants the
+story mix into v8's broadsheet machine: all 13 cards are world news —
+the three leads stay Kyiv / Kim / Hormuz, and seven independently
+verified world stories become cards (Italy general strike, Sydney
+heatwave, Woolworths ruling, England flu, Bolton sentencing,
+González returns, Europe's €112bn weather bill); the day's seven
+market stories step down to briefs, where they stay on the page.
+The numbers strip leads with human numbers (13+ dead, 40–41°C,
+3,834 in beds, €112bn) with one market number; the timeline becomes
+a labelled day arc (DAWN / MORNING / AFTERNOON / TONIGHT); lead 1
+trades its black candle field for a dawn-lit Kyiv skyline with
+candles in front. All scenes drawn in code (no AI images, no network
+at runtime). Deterministic: same input -> byte-identical entry.png.
 
 Layout budget (1024 tall, asserted in code):
   top 4 | masthead 100 | gap 4 | numbers 52 | gap 4 | leads 186 |
@@ -153,48 +152,56 @@ def num_circle(d, cx, cy, num, r=11):
 # medium scenes 62px tall. All drawn in code; no AI images.
 
 def scene_kyiv_mourning(d, x, y, w, h):
-    """Lead 1: Kyiv at dusk — deep-blue sky, warm lit windows, an
-    orange starburst accent, a row of memorial candles."""
-    d.rectangle([x, y, x + w, y + h], fill=(30, 36, 72))
-    # stars
-    for fx, fy in ((0.08, 0.12), (0.30, 0.07), (0.55, 0.14), (0.78, 0.08),
-                   (0.92, 0.16), (0.42, 0.18)):
-        d.ellipse([x + w * fx, y + h * fy, x + w * fx + 2, y + h * fy + 2],
-                  fill=(220, 220, 240))
-    # orange starburst accent, top-right (clear of the number circle)
-    sx, sy = x + w * 0.86, y + h * 0.30
-    for ang in range(0, 360, 45):
+    """Lead 1 (v9 BRIGHTENED): Kyiv at dawn — a pale gold dawn sky,
+    warm-lit skyline silhouettes, a rising sun, and a row of memorial
+    candles in the foreground on a light pavement band. No black
+    field: the darkest tone is the mid-blue building silhouette."""
+    # dawn sky: pale gold at the horizon warming to soft peach
+    bands = [(255, 226, 170), (255, 214, 150), (252, 196, 130),
+             (248, 178, 115), (244, 166, 105)]
+    for i, col in enumerate(bands):
+        d.rectangle([x, y + h * i / 5, x + w, y + h * (i + 1) / 5],
+                    fill=col)
+    # rising sun, low right in clear sky (right of the last
+    # building, below the pill): strong gold so it reads on the pale
+    # dawn sky — the v9 first render hid it behind pill + building
+    sx, sy = x + w * 0.92, y + h * 0.50
+    d.ellipse([sx - 17, sy - 17, sx + 17, sy + 17], fill=(255, 196, 60),
+              outline=(230, 140, 20))
+    d.ellipse([sx - 11, sy - 11, sx + 11, sy + 11], fill=(255, 220, 110))
+    for ang in range(0, 360, 30):
         rad = math.radians(ang)
-        ex, ey = sx + 16 * math.cos(rad), sy + 16 * math.sin(rad)
-        d.line([sx, sy, ex, ey], fill=(255, 170, 0), width=3)
-    d.ellipse([sx - 6, sy - 6, sx + 6, sy + 6], fill=(255, 190, 40))
-    # skyline silhouettes, two depths
-    d.rectangle([x + w * 0.02, y + h * 0.42, x + w * 0.16, y + h * 0.88],
-                fill=(22, 26, 54))
-    d.rectangle([x + w * 0.20, y + h * 0.30, x + w * 0.34, y + h * 0.88],
-                fill=(26, 30, 60))
-    d.rectangle([x + w * 0.38, y + h * 0.48, x + w * 0.50, y + h * 0.88],
-                fill=(22, 26, 54))
-    d.rectangle([x + w * 0.54, y + h * 0.24, x + w * 0.70, y + h * 0.88],
-                fill=(26, 30, 60))
-    d.rectangle([x + w * 0.74, y + h * 0.40, x + w * 0.86, y + h * 0.88],
-                fill=(22, 26, 54))
-    d.rectangle([x + w * 0.89, y + h * 0.52, x + w * 0.98, y + h * 0.88],
-                fill=(26, 30, 60))
-    # lit windows, warm and more numerous than v6
-    for fx, fy in ((0.07, 0.52), (0.11, 0.66), (0.25, 0.42), (0.29, 0.58),
-                   (0.44, 0.60), (0.59, 0.36), (0.64, 0.52), (0.79, 0.50),
-                   (0.93, 0.62), (0.05, 0.72), (0.22, 0.68), (0.47, 0.70),
-                   (0.62, 0.64), (0.77, 0.68), (0.90, 0.74)):
+        d.line([sx + 19 * math.cos(rad), sy + 19 * math.sin(rad),
+                sx + 25 * math.cos(rad), sy + 25 * math.sin(rad)],
+               fill=(240, 160, 30), width=2)
+    # skyline silhouettes in warm mid-blue, two depths
+    d.rectangle([x + w * 0.02, y + h * 0.40, x + w * 0.16, y + h * 0.82],
+                fill=(72, 84, 128))
+    d.rectangle([x + w * 0.20, y + h * 0.28, x + w * 0.34, y + h * 0.82],
+                fill=(88, 98, 140))
+    d.rectangle([x + w * 0.38, y + h * 0.46, x + w * 0.50, y + h * 0.82],
+                fill=(72, 84, 128))
+    d.rectangle([x + w * 0.54, y + h * 0.22, x + w * 0.70, y + h * 0.82],
+                fill=(88, 98, 140))
+    d.rectangle([x + w * 0.74, y + h * 0.38, x + w * 0.86, y + h * 0.82],
+                fill=(72, 84, 128))
+    # lit windows, warm gold
+    for fx, fy in ((0.07, 0.50), (0.11, 0.64), (0.25, 0.40), (0.29, 0.56),
+                   (0.44, 0.58), (0.59, 0.34), (0.64, 0.50), (0.79, 0.48),
+                   (0.05, 0.70), (0.22, 0.66), (0.47, 0.68),
+                   (0.62, 0.62), (0.77, 0.66)):
         d.rectangle([x + w * fx, y + h * fy, x + w * fx + 5, y + h * fy + 6],
                     fill=(255, 214, 90))
-    # ground band
-    d.rectangle([x, y + h * 0.88, x + w, y + h], fill=(16, 18, 40))
-    # five memorial candles with flames
+    # light pavement band, not a black ground
+    d.rectangle([x, y + h * 0.82, x + w, y + h], fill=(232, 214, 180))
+    d.line([x, y + h * 0.82, x + w, y + h * 0.82], fill=(180, 160, 130),
+           width=1)
+    # five memorial candles with flames, standing on the pavement
     for i, fx in enumerate((0.14, 0.32, 0.50, 0.68, 0.86)):
         cx = x + w * fx
         cy = y + h * 0.90
-        d.rectangle([cx - 3, cy - 12, cx + 3, cy], fill=(240, 236, 220))
+        d.rectangle([cx - 3, cy - 12, cx + 3, cy], fill=(250, 246, 235),
+                    outline=(200, 190, 170))
         d.polygon([(cx, cy - 20), (cx + 4, cy - 13), (cx - 4, cy - 13)],
                   fill=(255, 170, 0))
         d.ellipse([cx - 2, cy - 16, cx + 2, cy - 12], fill=(255, 230, 120))
@@ -326,8 +333,6 @@ def scene_fab(d, x, y, w, h):
                 fill=(250, 250, 250), outline=(140, 150, 160))
     d.rectangle([x + w * 0.18, y + h * 0.34, x + w * 0.94, y + h * 0.46],
                 fill=(13, 60, 140))
-    d.text((x + w * 0.24, y + h * 0.36), "TSMC", font=font(10),
-           fill=(255, 255, 255))
     for r in range(2):
         for c in range(6):
             wx = x + w * (0.24 + c * 0.115)
@@ -338,42 +343,6 @@ def scene_fab(d, x, y, w, h):
     d.rectangle([x + w * 0.18, y + h * 0.88, x + w * 0.94, y + h * 0.92],
                 fill=(183, 28, 28))
 
-
-def scene_softbank_board(d, x, y, w, h):
-    """Medium 5 (v8: chart embedded in a scene): a trading floor at
-    dusk — warm amber wall, dark market board with the two verified
-    candles (green vault +15%, red slide -10.3%), floor band below.
-    Reuters/WSJ, 4 Dec 2026. No invented series."""
-    # warm wall
-    bands = [(250, 214, 160), (246, 196, 130), (240, 178, 105)]
-    for i, col in enumerate(bands):
-        d.rectangle([x, y + h * i / 3, x + w, y + h * (i + 1) / 3],
-                    fill=col)
-    # floor band
-    d.rectangle([x, y + h * 0.86, x + w, y + h], fill=(90, 70, 50))
-    # dark market board, centred (clear of the number circle left
-    # and the -10.3% pill right by keeping candles low and left)
-    bx0, by0 = x + w * 0.10, y + h * 0.10
-    bx1, by1 = x + w * 0.90, y + h * 0.82
-    d.rectangle([bx0, by0, bx1, by1], fill=(28, 34, 48),
-                outline=(200, 170, 110))
-    d.text((bx0 + 6, by0 + 3), "TOKYO", font=font(7), fill=(200, 210, 230))
-    base = by1 - 8
-    # green candle: vault +15% (left)
-    gx0, gx1 = bx0 + 12, bx0 + 38
-    d.line([(gx0 + gx1) // 2, by0 + 12, (gx0 + gx1) // 2, base],
-           fill=(60, 180, 90), width=2)
-    d.rectangle([gx0, by0 + 16, gx1, base - 6], fill=(39, 174, 96))
-    # red candle: slide -10.3% (right)
-    rx0, rx1 = bx0 + 52, bx0 + 78
-    d.line([(rx0 + rx1) // 2, by0 + 12, (rx0 + rx1) // 2, base],
-           fill=(230, 80, 80), width=2)
-    d.rectangle([rx0, by0 + 16, rx1, base - 6], fill=(200, 60, 60))
-    # values live on the board's bottom line, one under each candle
-    d.text((bx0 + 6, base - 2), "VAULT +15%", font=font(7),
-           fill=(120, 220, 150))
-    d.text((bx0 + 58, base - 2), "\u221210.3%", font=font(7),
-           fill=(240, 150, 150))
 
 
 def scene_chess(d, x, y, w, h):
@@ -412,90 +381,6 @@ def scene_chess(d, x, y, w, h):
     d.text((x + w * 0.86, y + h * 0.36), "3", font=font(18), fill=INK)
 
 
-def scene_rupiah(d, x, y, w, h):
-    """Medium 7 (v8: drawn scene, no bare line): Jakarta at dusk —
-    pale sky, Monas obelisk and skyline silhouettes, rupiah banknotes
-    in the foreground and a big red down arrow. Only verified number:
-    18,437 per dollar (Reuters, 4 Dec) — it lives in the pill/deck."""
-    # pale dusk sky
-    bands = [(214, 226, 238), (226, 232, 240), (238, 238, 238)]
-    for i, col in enumerate(bands):
-        d.rectangle([x, y + h * i / 3, x + w, y + h * (i + 1) / 3],
-                    fill=col)
-    # skyline silhouettes, dark slate
-    d.rectangle([x + w * 0.02, y + h * 0.42, x + w * 0.14, y + h * 0.92],
-                fill=(70, 84, 100))
-    d.rectangle([x + w * 0.16, y + h * 0.30, x + w * 0.28, y + h * 0.92],
-                fill=(58, 72, 88))
-    d.rectangle([x + w * 0.62, y + h * 0.38, x + w * 0.74, y + h * 0.92],
-                fill=(70, 84, 100))
-    d.rectangle([x + w * 0.76, y + h * 0.48, x + w * 0.88, y + h * 0.92],
-                fill=(58, 72, 88))
-    d.rectangle([x + w * 0.90, y + h * 0.56, x + w * 0.98, y + h * 0.92],
-                fill=(70, 84, 100))
-    # Monas obelisk, centre, with a gold flame tip
-    mx0, mx1 = x + w * 0.44, x + w * 0.52
-    d.polygon([(mx0, y + h * 0.92), (mx0 + 3, y + h * 0.16),
-               (mx1 - 3, y + h * 0.16), (mx1, y + h * 0.92)],
-              fill=(88, 102, 118))
-    d.polygon([(x + w * 0.46, y + h * 0.16), (x + w * 0.48, y + h * 0.06),
-               (x + w * 0.50, y + h * 0.16)], fill=(245, 179, 1))
-    d.rectangle([x + w * 0.40, y + h * 0.88, x + w * 0.56, y + h * 0.92],
-                fill=(58, 72, 88))
-    # lit windows
-    for fx, fy in ((0.06, 0.52), (0.20, 0.42), (0.24, 0.58),
-                   (0.66, 0.50), (0.80, 0.60), (0.93, 0.64)):
-        d.rectangle([x + w * fx, y + h * fy, x + w * fx + 4,
-                     y + h * fy + 5], fill=(255, 214, 90))
-    # ground band
-    d.rectangle([x, y + h * 0.92, x + w, y + h], fill=(48, 60, 74))
-    # rupiah banknote, bottom-left, tilted
-    nx0, ny0 = x + w * 0.05, y + h * 0.66
-    d.polygon([(nx0, ny0), (nx0 + 52, ny0 - 8), (nx0 + 56, ny0 + 8),
-               (nx0 + 4, ny0 + 16)], fill=(46, 125, 80),
-              outline=(28, 90, 56))
-    d.text((nx0 + 8, ny0 - 2), "Rp", font=font(9), fill=(255, 255, 255))
-    # big red down arrow, right side (clear of the 18,437 pill)
-    ax, ay = x + w * 0.86, y + h * 0.30
-    d.polygon([(ax - 7, ay), (ax + 7, ay), (ax + 7, ay + 16),
-               (ax + 13, ay + 16), (ax, ay + 30), (ax - 13, ay + 16),
-               (ax - 7, ay + 16)], fill=(183, 28, 28))
-
-
-def scene_gold_vault(d, x, y, w, h):
-    """Medium 8 (v8: chart embedded in a scene): a gold vault — warm
-    brown walls, a small cream wall board carrying the two verified
-    moves as bars (Friday -1.1% red, Thursday +3% gold), gold bars
-    stacked below. Reuters, 4 Dec 2026."""
-    # vault walls, warm brown gradient
-    bands = [(120, 84, 52), (134, 96, 60), (148, 110, 70)]
-    for i, col in enumerate(bands):
-        d.rectangle([x, y + h * i / 3, x + w, y + h * (i + 1) / 3],
-                    fill=col)
-    # wall board, centre-top (clear of the number circle and the
-    # $3,689 pill): two bars, lengths = % change
-    bx0, by0 = x + w * 0.30, y + h * 0.06
-    bx1, by1 = x + w * 0.70, y + h * 0.44
-    d.rectangle([bx0, by0, bx1, by1], fill=(251, 246, 236),
-                outline=(180, 160, 120))
-    d.rectangle([bx0 + 5, by0 + 4, bx0 + 5 + (bx1 - bx0 - 40) * 1.1 / 3.0,
-                 by0 + 10], fill=(183, 28, 28))
-    d.text((bx1 - 26, by0 + 3), "-1.1%", font=font(7), fill=(183, 28, 28))
-    d.rectangle([bx0 + 5, by0 + 14, bx1 - 5, by0 + 20],
-                fill=(200, 160, 20))
-    d.text((bx1 - 26, by0 + 13), "+3%", font=font(7), fill=(150, 110, 0))
-    # gold bars stacked at the bottom: 3-2-1, bright gold
-    for row, count in enumerate((3, 2, 1)):
-        by = y + h * (0.94 - row * 0.14)
-        total_w = count * 26 + (count - 1) * 4
-        sx = x + (w - total_w) // 2
-        for i in range(count):
-            gx0 = sx + i * 30
-            d.polygon([(gx0, by), (gx0 + 4, by - 8), (gx0 + 22, by - 8),
-                       (gx0 + 26, by)], fill=(230, 180, 40),
-                      outline=(160, 120, 20))
-            d.line([gx0 + 4, by - 8, gx0 + 22, by - 8],
-                   fill=(255, 225, 120), width=2)
 
 
 def scene_courthouse(d, x, y, w, h):
@@ -531,163 +416,340 @@ def scene_courthouse(d, x, y, w, h):
                (sx + 10, y + h * 0.30)], fill=(200, 170, 60))
 
 
-def scene_asia_board(d, x, y, w, h):
-    """Medium 10 (v8: chart embedded in a scene): sunrise over an
-    Asian skyline — orange sky, dark towers, a white market board on
-    a tower carrying the three verified Friday moves as green bars
-    (Kospi +2.7%, Nikkei +0.7%, MSCI Asia +1.1%). Reuters, 4 Dec."""
-    # sunrise sky
-    bands = [(255, 150, 50), (255, 180, 90), (255, 205, 130),
-             (255, 225, 165)]
+
+
+
+
+def scene_italy_strike(d, x, y, w, h):
+    """Medium 4 (NEW in v9): a general strike halts Italy — pale
+    morning sky, a red city bus stopped at a station, a halted train
+    behind it, a station clock. Sky TG24 / Il Fatto Quotidiano,
+    4 Dec 2026."""
+    # pale morning sky
+    bands = [(214, 226, 238), (226, 232, 240), (238, 238, 238)]
+    for i, col in enumerate(bands):
+        d.rectangle([x, y + h * i / 3, x + w, y + h * (i + 1) / 3],
+                    fill=col)
+    # station clock, top-left (clear of the number circle by sitting
+    # right of it)
+    cx, cy = x + w * 0.20, y + h * 0.20
+    d.ellipse([cx - 11, cy - 11, cx + 11, cy + 11], fill=(255, 255, 255),
+              outline=(40, 40, 40))
+    d.line([cx, cy, cx, cy - 7], fill=(40, 40, 40), width=2)
+    d.line([cx, cy, cx + 6, cy + 2], fill=(40, 40, 40), width=2)
+    # halted train, dark slate, mid-ground
+    d.rectangle([x + w * 0.06, y + h * 0.42, x + w * 0.94, y + h * 0.58],
+                fill=(58, 72, 88))
+    for i in range(6):
+        wx = x + w * (0.10 + i * 0.14)
+        d.rectangle([wx, y + h * 0.46, wx + w * 0.09, y + h * 0.54],
+                    fill=(255, 220, 120))
+    d.rectangle([x + w * 0.06, y + h * 0.58, x + w * 0.94, y + h * 0.61],
+                fill=(183, 28, 28))
+    # red city bus in the foreground, side view
+    bx0, by0 = x + w * 0.10, y + h * 0.62
+    bx1, by1 = x + w * 0.90, y + h * 0.90
+    d.rounded_rectangle([bx0, by0, bx1, by1], radius=6, fill=(183, 28, 28))
+    d.rectangle([bx0 + 6, by0 + 5, bx1 - 6, by0 + 14], fill=(240, 240, 240))
+    for i in range(4):
+        wx = bx0 + 12 + i * 34
+        d.rectangle([wx, by0 + 6, wx + 24, by0 + 13], fill=(178, 214, 238))
+    # wheels
+    for wx in (bx0 + 22, bx1 - 22):
+        d.ellipse([wx - 8, by1 - 4, wx + 8, by1 + 6], fill=(30, 30, 30))
+        d.ellipse([wx - 3, by1 - 1, wx + 3, by1 + 3], fill=(160, 160, 160))
+    # road band
+    d.rectangle([x, y + h * 0.92, x + w, y + h], fill=(120, 118, 112))
+
+
+def scene_sydney_heat(d, x, y, w, h):
+    """Medium 5 (NEW in v9): Sydney bakes — blazing orange sky, a
+    huge sun, a pale skyline shimmering in the heat, a red
+    thermometer at the right. Reuters / Malay Mail, 4 Dec 2026."""
+    # blazing sky
+    bands = [(255, 150, 50), (255, 175, 80), (255, 200, 120),
+             (255, 220, 160)]
     for i, col in enumerate(bands):
         d.rectangle([x, y + h * i / 4, x + w, y + h * (i + 1) / 4],
                     fill=col)
-    # low sun, left (clear of the +2.7% pill)
-    sx, sy = x + w * 0.16, y + h * 0.26
-    d.ellipse([sx - 12, sy - 12, sx + 12, sy + 12], fill=(255, 240, 170))
-    # skyline towers, dark slate, bottom half
-    d.rectangle([x + w * 0.02, y + h * 0.52, x + w * 0.12, y + h],
-                fill=(52, 66, 84))
-    d.rectangle([x + w * 0.14, y + h * 0.40, x + w * 0.24, y + h],
-                fill=(40, 54, 72))
-    d.rectangle([x + w * 0.72, y + h * 0.46, x + w * 0.84, y + h],
-                fill=(52, 66, 84))
-    d.rectangle([x + w * 0.86, y + h * 0.58, x + w * 0.98, y + h],
-                fill=(40, 54, 72))
-    # market board on the centre tower
-    bx0, by0 = x + w * 0.30, y + h * 0.08
-    bx1, by1 = x + w * 0.68, y + h * 0.92
-    d.rectangle([bx0, by0, bx1, by1], fill=(255, 255, 255),
-                outline=(120, 120, 120))
-    rows = (("+2.7%", 2.7), ("+0.7%", 0.7), ("+1.1%", 1.1))
-    for i, (txt, val) in enumerate(rows):
-        ry = by0 + 5 + i * 17
-        d.rectangle([bx0 + 5, ry + 2, bx0 + 5 + (bx1 - bx0 - 46) * val / 2.7,
-                     ry + 10], fill=(27, 122, 46))
-        d.text((bx1 - 34, ry), txt, font=font(8), fill=(27, 122, 46))
-    # tower top above the board
-    d.polygon([(x + w * 0.44, by0), (x + w * 0.48, by0 - 8),
-               (x + w * 0.52, by0)], fill=(40, 54, 72))
+    # huge sun, top-left
+    sx, sy = x + w * 0.18, y + h * 0.26
+    d.ellipse([sx - 16, sy - 16, sx + 16, sy + 16], fill=(255, 240, 170))
+    d.ellipse([sx - 10, sy - 10, sx + 10, sy + 10], fill=(255, 250, 210))
+    for ang in range(0, 360, 30):
+        rad = math.radians(ang)
+        d.line([sx + 18 * math.cos(rad), sy + 18 * math.sin(rad),
+                sx + 24 * math.cos(rad), sy + 24 * math.sin(rad)],
+               fill=(255, 210, 90), width=2)
+    # heat-haze wavy lines above the skyline
+    for fy in (0.42, 0.48):
+        for i in range(5):
+            wx = x + w * (0.10 + i * 0.16)
+            d.arc([wx, y + h * fy - 3, wx + 18, y + h * fy + 4], 200, 340,
+                  fill=(255, 240, 200), width=2)
+    # pale skyline, sun-bleached towers
+    d.rectangle([x + w * 0.04, y + h * 0.58, x + w * 0.14, y + h * 0.94],
+                fill=(140, 130, 110))
+    d.rectangle([x + w * 0.16, y + h * 0.48, x + w * 0.26, y + h * 0.94],
+                fill=(120, 112, 96))
+    d.rectangle([x + w * 0.28, y + h * 0.62, x + w * 0.38, y + h * 0.94],
+                fill=(140, 130, 110))
+    d.rectangle([x + w * 0.40, y + h * 0.54, x + w * 0.50, y + h * 0.94],
+                fill=(120, 112, 96))
+    # a harbour bridge arc, right side
+    d.arc([x + w * 0.56, y + h * 0.42, x + w * 0.78, y + h * 0.94], 180,
+          360, fill=(90, 84, 76), width=3)
+    d.line([x + w * 0.56, y + h * 0.94, x + w * 0.78, y + h * 0.94],
+           fill=(90, 84, 76), width=3)
+    # red thermometer, far right (clear of the 40–41°C pill)
+    tx = x + w * 0.88
+    d.rectangle([tx - 3, y + h * 0.30, tx + 3, y + h * 0.78],
+                fill=(255, 255, 255), outline=(150, 150, 150))
+    d.rectangle([tx - 2, y + h * 0.52, tx + 2, y + h * 0.78],
+                fill=(183, 28, 28))
+    d.ellipse([tx - 7, y + h * 0.76, tx + 7, y + h * 0.90],
+              fill=(183, 28, 28), outline=(150, 150, 150))
+    # ground band, dry ochre
+    d.rectangle([x, y + h * 0.94, x + w, y + h], fill=(200, 160, 90))
 
 
-def scene_dollar(d, x, y, w, h):
-    """Medium 11 (v8: drawn scene, no bare line): a dollar skyline —
-    pale blue sky, grey-blue towers, a big green rising arrow cutting
-    across the scene and a gold dollar disc. Only verified number:
-    105.16 (Reuters, 4 Dec) — it lives in the pill/deck."""
-    # pale blue sky
+def scene_woolworths(d, x, y, w, h):
+    """Medium 6 (NEW in v9): the Woolworths ruling — a green
+    supermarket storefront with a big yellow sale tag slashed by a
+    red cross: the discount was not genuine. Reuters / CHOICE,
+    4 Dec 2026."""
+    # pale sky
+    bands = [(214, 226, 238), (226, 232, 240), (238, 238, 238)]
+    for i, col in enumerate(bands):
+        d.rectangle([x, y + h * i / 3, x + w, y + h * (i + 1) / 3],
+                    fill=col)
+    # storefront: green fascia, cream walls, glass doors
+    d.rectangle([x + w * 0.06, y + h * 0.18, x + w * 0.94, y + h * 0.34],
+                fill=(27, 122, 46))
+    d.text((x + w * 0.16, y + h * 0.22), "SUPERMARKET", font=font(9),
+           fill=(255, 255, 255))
+    d.rectangle([x + w * 0.06, y + h * 0.34, x + w * 0.94, y + h * 0.88],
+                fill=(250, 248, 240), outline=(180, 170, 150))
+    # glass doors and windows
+    for i in range(3):
+        wx = x + w * (0.12 + i * 0.26)
+        d.rectangle([wx, y + h * 0.42, wx + w * 0.18, y + h * 0.80],
+                    fill=(178, 214, 238), outline=(120, 140, 160))
+    # shelf goods visible through the glass, small colour blocks
+    for i, col in enumerate(((200, 60, 60), (60, 140, 210),
+                             (230, 180, 40), (60, 160, 90))):
+        wx = x + w * (0.14 + i * 0.26)
+        d.rectangle([wx, y + h * 0.60, wx + w * 0.14, y + h * 0.70],
+                    fill=col)
+    # big yellow sale tag stuck on the shop door, right side,
+    # slashed by a red cross — a plain rectangle so SALE and % sit
+    # fully inside it (the notched tag let % spill out)
+    tx0, ty0 = x + w * 0.68, y + h * 0.48
+    tx1, ty1 = x + w * 0.96, y + h * 0.82
+    d.rectangle([tx0, ty0, tx1, ty1], fill=(245, 179, 1),
+                outline=(180, 130, 0))
+    # red cross first, then SALE on top of it so the word stays
+    # legible: the discount is slashed, the word is not
+    d.line([tx0 + 2, ty0 + 2, tx1 - 2, ty1 - 2], fill=(183, 28, 28),
+           width=3)
+    d.line([tx1 - 2, ty0 + 2, tx0 + 2, ty1 - 2], fill=(183, 28, 28),
+           width=3)
+    d.text((tx0 + 9, ty0 + 5), "SALE", font=font(10), fill=(120, 80, 0))
+    # pavement band
+    d.rectangle([x, y + h * 0.88, x + w, y + h], fill=(190, 185, 175))
+
+
+def scene_flu_hospital(d, x, y, w, h):
+    """Medium 7 (NEW in v9): England's flu surge — a white hospital
+    block with a red cross under a cold blue sky, ward windows lit,
+    a small row of beds below. NHS England / The Times, 4 Dec 2026."""
+    # cold blue sky
     bands = [(178, 214, 238), (200, 226, 242), (224, 238, 246)]
     for i, col in enumerate(bands):
         d.rectangle([x, y + h * i / 3, x + w, y + h * (i + 1) / 3],
                     fill=col)
-    # skyline towers, grey-blue, bottom
-    d.rectangle([x + w * 0.02, y + h * 0.50, x + w * 0.14, y + h * 0.92],
-                fill=(90, 108, 128))
-    d.rectangle([x + w * 0.16, y + h * 0.62, x + w * 0.26, y + h * 0.92],
-                fill=(74, 92, 112))
-    d.rectangle([x + w * 0.62, y + h * 0.56, x + w * 0.74, y + h * 0.92],
-                fill=(90, 108, 128))
-    d.rectangle([x + w * 0.76, y + h * 0.66, x + w * 0.88, y + h * 0.92],
-                fill=(74, 92, 112))
-    d.rectangle([x + w * 0.90, y + h * 0.72, x + w * 0.98, y + h * 0.92],
-                fill=(90, 108, 128))
-    # lit windows
-    for fx, fy in ((0.06, 0.60), (0.20, 0.70), (0.66, 0.64),
-                   (0.80, 0.74), (0.93, 0.78)):
-        d.rectangle([x + w * fx, y + h * fy, x + w * fx + 4,
-                     y + h * fy + 5], fill=(255, 220, 120))
+    # hospital block, white with a red-cross sign
+    d.rectangle([x + w * 0.10, y + h * 0.22, x + w * 0.90, y + h * 0.88],
+                fill=(250, 250, 250), outline=(140, 150, 160))
+    d.rectangle([x + w * 0.10, y + h * 0.22, x + w * 0.90, y + h * 0.34],
+                fill=(21, 101, 192))
+    d.text((x + w * 0.16, y + h * 0.24), "HOSPITAL", font=font(9),
+           fill=(255, 255, 255))
+    # red cross emblem on the wall, below the pill (the first
+    # render hid it behind the pill)
+    cx, cy = x + w * 0.82, y + h * 0.45
+    d.rectangle([cx - 3, cy - 8, cx + 3, cy + 8], fill=(183, 28, 28))
+    d.rectangle([cx - 8, cy - 3, cx + 8, cy + 3], fill=(183, 28, 28))
+    # ward windows, warm lit (a full house)
+    for r in range(2):
+        for c in range(5):
+            wx = x + w * (0.15 + c * 0.15)
+            wy = y + h * (0.42 + r * 0.18)
+            d.rectangle([wx, wy, wx + w * 0.09, wy + h * 0.11],
+                        fill=(255, 214, 90), outline=(120, 120, 120))
+    # a row of three beds along the bottom
+    for i in range(3):
+        bx = x + w * (0.14 + i * 0.26)
+        by = y + h * 0.76
+        d.rectangle([bx, by, bx + w * 0.18, by + 5], fill=(21, 101, 192))
+        d.rectangle([bx, by - 6, bx + w * 0.06, by], fill=(255, 255, 255),
+                    outline=(120, 120, 120))
+        d.line([bx, by + 5, bx, by + 10], fill=(60, 60, 60), width=2)
+        d.line([bx + w * 0.18, by + 5, bx + w * 0.18, by + 10],
+               fill=(60, 60, 60), width=2)
     # ground band
-    d.rectangle([x, y + h * 0.92, x + w, y + h], fill=(60, 76, 96))
-    # gold dollar disc, bottom-left
-    cx, cy = x + w * 0.20, y + h * 0.72
-    d.ellipse([cx - 11, cy - 11, cx + 11, cy + 11], fill=(245, 179, 1),
+    d.rectangle([x, y + h * 0.88, x + w, y + h], fill=(74, 140, 74))
+
+
+def scene_bolton_papers(d, x, y, w, h):
+    """Medium 8 (NEW in v9): Bolton's sentencing — a stack of
+    diary papers stamped CLASSIFIED under a gavel, on a dark
+    courtroom desk. Not a courthouse scene (Adani already has one).
+    Reuters / CNN, 4 Dec 2026."""
+    # dark courtroom desk background, warm wood tones
+    bands = [(96, 68, 48), (110, 80, 56), (124, 92, 64)]
+    for i, col in enumerate(bands):
+        d.rectangle([x, y + h * i / 3, x + w, y + h * (i + 1) / 3],
+                    fill=col)
+    # desk surface band
+    d.rectangle([x, y + h * 0.72, x + w, y + h], fill=(70, 50, 34))
+    # a stack of three diary papers, fanned
+    for i, (ox, oy) in enumerate(((0.10, 0.30), (0.14, 0.36),
+                                  (0.18, 0.42))):
+        px0 = x + w * ox
+        py0 = y + h * oy
+        d.rectangle([px0, py0, px0 + w * 0.34, py0 + h * 0.30],
+                    fill=(250, 248, 240), outline=(160, 150, 130))
+        for li in range(3):
+            ly = py0 + 6 + li * 8
+            d.line([px0 + 6, ly, px0 + w * 0.34 - 6, ly],
+                   fill=(150, 150, 150), width=1)
+    # red CLASSIFIED stamp across the top paper, diagonal
+    sx, sy = x + w * 0.29, y + h * 0.44
+    d.rectangle([sx - 26, sy - 8, sx + 26, sy + 8], outline=(183, 28, 28),
+                width=2)
+    d.text((sx - 22, sy - 6), "CLASSIFIED", font=font(7),
+           fill=(183, 28, 28))
+    # gavel, right side: head + handle, resting on its block
+    gx, gy = x + w * 0.72, y + h * 0.42
+    d.rectangle([gx - 16, gy - 8, gx + 16, gy + 8], fill=(90, 60, 30))
+    d.rectangle([gx - 16, gy - 8, gx - 10, gy + 8], fill=(60, 40, 20))
+    d.rectangle([gx + 10, gy - 8, gx + 16, gy + 8], fill=(60, 40, 20))
+    d.line([gx, gy + 8, gx + 6, gy + 30], fill=(90, 60, 30), width=5)
+    d.ellipse([gx - 12, gy + 30, gx + 18, gy + 38], fill=(70, 48, 26))
+
+
+def scene_gonzalez_arrival(d, x, y, w, h):
+    """Medium 9 (NEW in v9): González returns — a plane touching
+    down at dusk outside Caracas, terminal lights, a small crowd
+    waving yellow-blue-red. AP / AFP, 4 Dec 2026."""
+    # dusk sky: soft violet to warm gold at the horizon
+    bands = [(120, 110, 170), (170, 140, 180), (220, 170, 140),
+             (250, 200, 130)]
+    for i, col in enumerate(bands):
+        d.rectangle([x, y + h * i / 4, x + w, y + h * (i + 1) / 4],
+                    fill=col)
+    # low sun, left
+    sx, sy = x + w * 0.16, y + h * 0.30
+    d.ellipse([sx - 12, sy - 12, sx + 12, sy + 12], fill=(255, 240, 170))
+    # terminal building, right, with lit windows
+    d.rectangle([x + w * 0.62, y + h * 0.50, x + w * 0.96, y + h * 0.86],
+                fill=(60, 70, 96))
+    for i in range(4):
+        wx = x + w * (0.66 + i * 0.07)
+        d.rectangle([wx, y + h * 0.58, wx + w * 0.04, y + h * 0.68],
+                    fill=(255, 220, 120))
+    d.rectangle([x + w * 0.62, y + h * 0.50, x + w * 0.96, y + h * 0.56],
+                fill=(40, 48, 72))
+    # control tower, thin, centre-right
+    d.rectangle([x + w * 0.56, y + h * 0.34, x + w * 0.59, y + h * 0.86],
+                fill=(80, 88, 110))
+    d.rectangle([x + w * 0.54, y + h * 0.28, x + w * 0.61, y + h * 0.36],
+                fill=(100, 108, 130))
+    d.rectangle([x + w * 0.55, y + h * 0.30, x + w * 0.60, y + h * 0.34],
+                fill=(255, 220, 120))
+    # plane touching down, nose right, on the runway
+    px, py = x + w * 0.30, y + h * 0.62
+    d.ellipse([px - 34, py - 7, px + 34, py + 7], fill=(250, 250, 250),
+              outline=(120, 120, 120))
+    d.polygon([(px + 30, py - 5), (px + 48, py + 2), (px + 30, py + 5)],
+              fill=(200, 200, 200))
+    d.polygon([(px - 10, py - 7), (px - 2, py - 18), (px + 6, py - 7)],
+              fill=(200, 60, 60))
+    for i in range(3):
+        wx = px - 24 + i * 12
+        d.rectangle([wx, py - 3, wx + 6, py + 1], fill=(178, 214, 238))
+    # landing gear + runway
+    d.line([px - 16, py + 7, px - 16, py + 14], fill=(40, 40, 40), width=2)
+    d.line([px + 16, py + 7, px + 16, py + 14], fill=(40, 40, 40), width=2)
+    d.rectangle([x, y + h * 0.86, x + w, y + h * 0.90], fill=(50, 50, 56))
+    # small crowd at the bottom-left, waving yellow-blue-red
+    for i, fx in enumerate((0.06, 0.12, 0.18)):
+        cx = x + w * fx
+        cy = y + h * 0.94
+        d.ellipse([cx - 3, cy - 8, cx + 3, cy - 2], fill=(240, 200, 160))
+        d.rectangle([cx - 3, cy - 2, cx + 3, cy + 4], fill=(60, 60, 90))
+        d.line([cx + 4, cy - 6, cx + 4, cy - 14], fill=(90, 70, 40),
+               width=1)
+        d.rectangle([cx + 4, cy - 14, cx + 12, cy - 10],
+                    fill=((245, 179, 1), (21, 101, 192),
+                          (183, 28, 28))[i])
+
+
+def scene_climate_bill(d, x, y, w, h):
+    """Medium 10 (NEW in v9): Europe's €112bn weather bill — a
+    blazing sun over parched, cracked earth, a wilted stalk, and a
+    gold euro disc half-buried in the dust. Le Monde / WSJ, 4 Dec."""
+    # harsh sky: pale gold to deep amber
+    bands = [(255, 220, 150), (255, 200, 110), (250, 175, 80)]
+    for i, col in enumerate(bands):
+        d.rectangle([x, y + h * i / 3, x + w, y + h * (i + 1) / 3],
+                    fill=col)
+    # blazing sun, top-left (the first render hid it behind the
+    # pill at top-right); clear of the number circle
+    sx, sy = x + w * 0.22, y + h * 0.26
+    d.ellipse([sx - 14, sy - 14, sx + 14, sy + 14], fill=(255, 240, 170))
+    d.ellipse([sx - 9, sy - 9, sx + 9, sy + 9], fill=(255, 250, 210))
+    for ang in range(0, 360, 45):
+        rad = math.radians(ang)
+        d.line([sx + 16 * math.cos(rad), sy + 16 * math.sin(rad),
+                sx + 22 * math.cos(rad), sy + 22 * math.sin(rad)],
+               fill=(255, 200, 80), width=2)
+    # parched earth, cracked
+    d.rectangle([x, y + h * 0.52, x + w, y + h], fill=(190, 150, 95))
+    for (x0, y0, x1, y1) in ((0.10, 0.60, 0.22, 0.72),
+                             (0.22, 0.72, 0.18, 0.86),
+                             (0.40, 0.58, 0.52, 0.70),
+                             (0.52, 0.70, 0.62, 0.82),
+                             (0.70, 0.62, 0.80, 0.76),
+                             (0.80, 0.76, 0.76, 0.90)):
+        d.line([x + w * x0, y + h * y0, x + w * x1, y + h * y1],
+               fill=(120, 85, 50), width=2)
+    # wilted stalk, centre-left
+    wx = x + w * 0.30
+    d.line([wx, y + h * 0.92, wx + 4, y + h * 0.66], fill=(110, 90, 40),
+           width=3)
+    d.ellipse([wx - 2, y + h * 0.60, wx + 10, y + h * 0.68],
+              fill=(200, 170, 60))
+    # gold euro disc, half-buried bottom-right
+    cx, cy = x + w * 0.82, y + h * 0.84
+    d.ellipse([cx - 13, cy - 13, cx + 13, cy + 13], fill=(245, 179, 1),
               outline=(180, 130, 0))
-    d.text((cx - 4, cy - 8), "$", font=font(12), fill=(255, 255, 255))
-    # big green rising arrow, bottom-left to top-right (head kept
-    # clear of the 105.16 pill)
-    ax0, ay0 = x + w * 0.08, y + h * 0.86
-    ax1, ay1 = x + w * 0.66, y + h * 0.26
-    d.line([ax0, ay0, ax1, ay1], fill=(27, 122, 46), width=6)
-    d.polygon([(ax1, ay1 - 12), (ax1 + 12, ay1 + 2), (ax1 - 4, ay1 + 2),
-               (ax1 - 4, ay1 + 10), (ax1 - 12, ay1 + 10),
-               (ax1 - 12, ay1 + 2)], fill=(27, 122, 46))
-    # small green dots along the arrow's path (the climb, step by step)
-    for fx, fy in ((0.24, 0.70), (0.40, 0.55), (0.56, 0.40)):
-        d.ellipse([x + w * fx - 3, y + h * fy - 3, x + w * fx + 3,
-                   y + h * fy + 3], fill=(27, 122, 46),
-                  outline=(255, 255, 255))
-
-
-def scene_derrick(d, x, y, w, h):
-    """Medium 12: oil derrick under a gold sun (Brent $93.13)."""
-    d.rectangle([x, y, x + w, y + h], fill=(240, 180, 60))
-    d.ellipse([x + w * 0.62, y + h * 0.08, x + w * 0.62 + 44,
-               y + h * 0.08 + 44], fill=(255, 220, 120))
-    d.polygon([(x + w * 0.18, y + h), (x + w * 0.30, y + h * 0.14),
-               (x + w * 0.38, y + h * 0.14), (x + w * 0.50, y + h)],
-              fill=(20, 20, 20))
-    d.rectangle([x + w * 0.28, y + h * 0.30, x + w * 0.40, y + h * 0.36],
-                fill=(240, 180, 60))
-    d.line([x + w * 0.62, y + h * 0.55, x + w * 0.62, y + h * 0.95],
-           fill=(20, 20, 20), width=4)
-    d.line([x + w * 0.52, y + h * 0.55, x + w * 0.78, y + h * 0.62],
-           fill=(20, 20, 20), width=4)
-    d.rectangle([x + w * 0.56, y + h * 0.90, x + w * 0.86, y + h * 0.97],
-                fill=(20, 20, 20))
-
-
-def scene_bitcoin_medium(d, x, y, w, h):
-    """Medium 13 (v8: Bitcoin demoted from lead, WITH a drawn scene):
-    a sinking gold coin on a dark trading screen — red candlesticks
-    descending beside it, a falling red line, bubbles rising from
-    the coin. Only verified numbers: -9% overnight, -2.5% in Asian
-    trade, $52,358 on Friday (Reuters, 4 Dec) — in the deck."""
-    d.rectangle([x, y, x + w, y + h], fill=(18, 34, 66))
-    # faint grid dots (a trading screen, not a bare chart)
-    for gx in range(1, 8):
-        for gy in range(1, 4):
-            d.ellipse([x + w * gx / 8 - 1, y + h * gy / 4 - 1,
-                       x + w * gx / 8 + 1, y + h * gy / 4 + 1],
-                      fill=(40, 60, 100))
-    # sinking gold coin, left-centre, tilted by the fall
-    cx, cy = x + w * 0.30, y + h * 0.48
-    d.ellipse([cx - 17, cy - 17, cx + 17, cy + 17], fill=(245, 179, 1),
-              outline=(200, 140, 0))
-    d.ellipse([cx - 12, cy - 12, cx + 12, cy + 12], fill=(250, 195, 40))
-    d.text((cx - 5, cy - 9), "B", font=font(13), fill=(120, 80, 0))
-    # bubbles rising from the sinking coin
-    for bx, by, r in ((0.30, 0.22, 3), (0.38, 0.14, 2), (0.24, 0.10, 2)):
-        d.ellipse([x + w * bx - r, y + h * by - r, x + w * bx + r,
-                   y + h * by + r], outline=(150, 190, 230))
-    # three red candlesticks descending to the right
-    for i, (fx, top, bot) in enumerate(((0.56, 0.22, 0.50),
-                                        (0.70, 0.34, 0.62),
-                                        (0.84, 0.50, 0.78))):
-        ccx = x + w * fx
-        d.line([ccx, y + h * (top - 0.06), ccx, y + h * (bot + 0.06)],
-               fill=(230, 80, 80), width=2)
-        d.rectangle([ccx - 6, y + h * top, ccx + 6, y + h * bot],
-                    fill=(200, 60, 60))
-    # falling red line threading the candles
-    d.line([(x + w * 0.48, y + h * 0.26), (x + w * 0.62, y + h * 0.38),
-            (x + w * 0.76, y + h * 0.54), (x + w * 0.92, y + h * 0.70)],
-           fill=(230, 80, 80), width=2)
-    # water line at the bottom: the coin is sinking below it
-    d.line([x, y + h * 0.86, x + w, y + h * 0.86], fill=(90, 140, 190),
+    d.text((cx - 6, cy - 9), "\u20ac", font=font(13), fill=(120, 80, 0))
+    # a thin dry riverbed line across the earth
+    d.line([x, y + h * 0.94, x + w, y + h * 0.94], fill=(150, 115, 70),
            width=2)
-    d.arc([x + w * 0.10, y + h * 0.82, x + w * 0.22, y + h * 0.90], 200,
-          340, fill=(90, 140, 190), width=2)
 
 
-V8_SCENES = {
+V9_SCENES = {
     1: scene_kyiv_mourning, 2: scene_kim_train, 3: scene_hormuz,
-    4: scene_fab, 5: scene_softbank_board, 6: scene_chess,
-    7: scene_rupiah, 8: scene_gold_vault, 9: scene_courthouse,
-    10: scene_asia_board, 11: scene_dollar, 12: scene_derrick,
-    13: scene_bitcoin_medium,
+    4: scene_italy_strike, 5: scene_sydney_heat, 6: scene_woolworths,
+    7: scene_flu_hospital, 8: scene_bolton_papers,
+    9: scene_gonzalez_arrival, 10: scene_climate_bill,
+    11: scene_chess, 12: scene_courthouse, 13: scene_fab,
 }
 
-# ---------------------------------------------------------------- v8 content
+# ---------------------------------------------------------------- v9 content
 # Own words throughout; facts from stories.md only. No #1/#50 line
 # copied verbatim.
 
@@ -717,90 +779,94 @@ LEADS = {
 }
 
 MEDIUM = {
-    4: dict(cat="USA", place="CHIPS", badge="OFFICIAL",
-            pill="TSMC \u00b7 ARIZONA",
-            headline="Trump's chips tour: TSMC, then Reagan Forum",
-            deck="TSMC groundbreaking, then the Reagan Forum.",
-            source="Reuters diary"),
-    5: dict(cat="MARKETS", place="TOKYO", badge="CONFIRMED",
-            pill="\u221210.3%",
-            headline="SoftBank whipsaws: up 15%, then down 10.3%",
-            deck="Shares vault then slide as OpenAI trails Q4 targets.",
-            source="Reuters \u00b7 WSJ"),
-    6: dict(cat="CHESS", place="GENEVA", badge="CONFIRMED", pill="5\u20133",
+    4: dict(cat="ITALY", place="LABOUR", badge="OFFICIAL",
+            pill="24-HR STRIKE",
+            headline="General strike halts rail, transit & schools",
+            deck="Unions halt trains, flights and classes for 24 hours.",
+            source="Sky TG24 \u00b7 Il Fatto"),
+    5: dict(cat="AUSTRALIA", place="WEATHER", badge="OFFICIAL",
+            pill="40\u201341\u00b0C",
+            headline="Extreme heatwave bakes western Sydney past 40\u00b0C",
+            deck="BoM warns of extreme heat; fire bans across Sydney.",
+            source="Reuters \u00b7 Malay Mail"),
+    6: dict(cat="AUSTRALIA", place="COURTS", badge="OFFICIAL",
+            pill="COURT RULES",
+            headline="Court rules Woolworths ran illusory discounts",
+            deck="12 \u201cPrices Dropped\u201d tickets misled shoppers, "
+                 "the court finds.",
+            source="Reuters \u00b7 CHOICE"),
+    7: dict(cat="UNITED KINGDOM", place="HEALTH", badge="OFFICIAL",
+            pill="3,834 IN BEDS",
+            headline="England flu hits record early-Dec admissions",
+            deck="Average of 3,834 flu patients in beds a day last week.",
+            source="NHS England \u00b7 The Times"),
+    8: dict(cat="UNITED STATES", place="JUSTICE", badge="OFFICIAL",
+            pill="SENTENCING",
+            headline="Ex-NSA chief John Bolton faces sentencing today",
+            deck="Prosecutors seek five years over classified diary notes.",
+            source="Reuters \u00b7 CNN"),
+    9: dict(cat="VENEZUELA", place="AMERICAS", badge="CONFIRMED",
+            pill="EXILE ENDS",
+            headline="Opposition leader Gonz\u00e1lez returns from exile",
+            deck="2024 vote winner lands outside Caracas after 27 months away.",
+            source="AP \u00b7 AFP"),
+    10: dict(cat="EUROPE", place="CLIMATE", badge="OFFICIAL",
+             pill="\u20ac112BN HIT",
+             headline="Extreme weather to cost Europe \u20ac112bn in 2026",
+            deck="Summer\u2019s bill at \u20ac112bn, rising to \u20ac304bn by "
+                 "2030, study says.",
+             source="Le Monde \u00b7 WSJ"),
+    11: dict(cat="CHESS", place="GENEVA", badge="CONFIRMED", pill="5\u20133",
             headline="Gukesh draws Game 8 as Sindarov keeps lead",
             deck="41-move draw in Geneva; Sindarov leads 5\u20133 with six "
                  "games left.",
             source="myKhel \u00b7 Chess.com"),
-    7: dict(cat="CURRENCY", place="ASIA", badge="CONFIRMED",
-            pill="18,437",
-            headline="Rupiah sinks to a record low against the dollar",
-            deck="Bank Indonesia steps in as the rupiah hits 18,437 "
-                 "per dollar.",
-            source="Reuters"),
-    8: dict(cat="MARKETS", place="GOLD", badge="CONFIRMED",
-            pill="$3,689",
-            headline="Gold eases to $3,689 after Thursday's climb",
-            deck="Spot gold \u22121.1% to $3,689.02 after a 3% climb on "
-                 "Thursday.",
-            source="Reuters"),
-    9: dict(cat="INDIA", place="COURTS", badge="CONFIRMED",
-            pill="TOP COURT",
-            headline="Top court backs Adani's Mumbai slum rebuild bid",
-            deck="Judges reject a challenge to Adani's bid to redevelop "
-                 "a Mumbai slum.",
-            source="Reuters"),
-    10: dict(cat="MARKETS", place="ASIA", badge="CONFIRMED", pill="+2.7%",
-             headline="Asian shares climb on a tech-led rally",
-             deck="Kospi +2.7%, Nikkei +0.7% for a weekly +5.6%; MSCI "
-                  "Asia +1.1%.",
+    12: dict(cat="INDIA", place="COURTS", badge="CONFIRMED",
+             pill="TOP COURT",
+             headline="Top court backs Adani's Mumbai slum rebuild bid",
+             deck="Judges reject a challenge to Adani's bid to redevelop "
+                  "a Mumbai slum.",
              source="Reuters"),
-    11: dict(cat="CURRENCY", place="MARKETS", badge="CONFIRMED",
-             pill="105.16",
-             headline="Dollar holds a 21-month high",
-             deck="Dollar index at 105.16; a sixth straight weekly gain "
-                  "looms.",
-             source="Reuters"),
-    12: dict(cat="ENERGY", place="MARKETS", badge="CONFIRMED",
-             pill="$93.13",
-             headline="Brent holds $93 as oil edges up",
-             deck="Brent $93.13 a barrel; WTI $84.47 after a 2% overnight "
-                  "fall.",
-             source="Reuters"),
-    13: dict(cat="CRYPTO", place="MARKETS", badge="CONFIRMED",
-             pill="\u22129% OVERNIGHT",
-             headline="Bitcoin sinks again after a 9% overnight plunge",
-             deck="Bitcoin at $52,358, down 2.5% in Asian trade, at a "
-                  "two-year low.",
-             source="Reuters"),
+    13: dict(cat="USA", place="CHIPS", badge="OFFICIAL",
+             pill="TSMC \u00b7 ARIZONA",
+             headline="Trump's chips tour: TSMC, then Reagan Forum",
+             deck="TSMC groundbreaking, then the Reagan Forum.",
+             source="Reuters diary"),
 }
 
 # 19 briefs, two columns of 10 and 9. (place, text, source);
-# v8 swap: Sajan Prakash moves in from pictured, Marsh leaves.
+# v9 swap: the 7 demoted market stories move in from pictured cards
+# (Bitcoin, SoftBank, rupiah, gold, dollar, Brent, Asian shares)
+# plus the Darfur UN condemnation; 8 weakest briefs leave the page
+# (RBI, Delhi Royals, Mendis, Aarit Kapil, India A women, Sheoran,
+# East Bengal, Navy Day).
 BRIEFS = [
+    ("NEW YORK", "Bitcoin sinks 9% overnight to $52,358",
+     "REUTERS", False),
+    ("TOKYO", "SoftBank whipsaws: up 15%, then down 10.3%",
+     "REUTERS", False),
+    ("JAKARTA", "Rupiah hits record 18,437 per dollar",
+     "REUTERS", False),
+    ("LONDON", "Gold eases to $3,689 after Thursday's climb",
+     "REUTERS", False),
+    ("NEW YORK", "Dollar holds 21-month high at 105.16",
+     "REUTERS", False),
+    ("LONDON", "Brent holds $93.13 as oil edges up",
+     "REUTERS", False),
+    ("TOKYO", "Asian shares climb on tech-led rally",
+     "REUTERS", False),
     ("NEW YORK", "Nvidia \u22120.8% as AMD jumps 7% in chip split",
      "REUTERS", False),
     ("WASHINGTON", "Payrolls due: +90,000 jobs; jobless 4.1%",
      "REUTERS", False),
     ("WASHINGTON", "25bp hike priced in; 10% see 50bp",
      "REUTERS", False),
-    ("MUMBAI", "RBI rate decision due on Friday", "REUTERS", False),
     ("GOA", "BCCI sets 282-player auction shortlist",
      "MYKHEL", False),
-    ("NAIROBI", "Delhi Royals beat Punjab by 4 wickets", "IANS", False),
     ("BEIJING", "Sajan Prakash sets 100m medley record 54.37",
      "MYKHEL", False),
-    ("COLOMBO", "Mendis named captain for India tour",
-     "MYKHEL", False),
-    ("FUNCHAL", "Aarit Kapil, 11, takes final IM norm", "CHESS.COM",
-     False),
-    ("MUMBAI", "India A women seal T20 series", "INDIA TODAY", False),
-    ("DELHI", "Sheoran rifle gold; Kusale bronze",
-     "NDTV", False),
-    ("KOLKATA", "East Bengal into AFC knockouts",
-     "HINDUSTAN TIMES", False),
-    ("DELHI", "Navy Day honours 1971 Operation Trident",
-     "CAREERINDIA", False),
+    ("NYALA", "UN condemns drone hit on aid house; staff unhurt",
+     "UN", False),
     ("BEIRUT", "King Philippe talks with Aoun, Salam",
      "REUTERS", False),
     ("MONTEVIDEO", "Mercosur summit opens in Uruguay",
@@ -818,37 +884,36 @@ BRIEFS = [
 # Numbers strip, v8: NO superscript numerals (the v7 red superscripts
 # read as footnote markers with no footnotes). Six verified numbers.
 NUMBERS = [
-    ("$52,358", "BITCOIN, FRIDAY"),
-    ("\u221210.3%", "SOFTBANK'S FRIDAY SLIDE"),
-    ("18,437", "RUPIAH PER DOLLAR, RECORD LOW"),
+    ("13+", "DEAD IN KYIV, MOURNING DAY"),
+    ("40\u201341\u00b0C", "WESTERN SYDNEY HEAT PEAK"),
+    ("3,834", "FLU PATIENTS IN BEDS, ENGLAND"),
+    ("\u20ac112bn", "EUROPE 2026 WEATHER COST"),
     ("5\u20133", "SINDAROV LEADS GUKESH"),
-    ("$3,689", "SPOT GOLD EASES"),
-    ("105.16", "DOLLAR INDEX, 21-MONTH HIGH"),
+    ("$52,358", "BITCOIN, FRIDAY"),
 ]
 
-SOURCES = ("Sources: Reuters, BBC, Al Jazeera, Malay Mail, WSJ, KCNA, "
-           "Spaceflight Now, Launch Library 2, Yonhap, myKhel, "
-           "Chess.com, IANS, India Today, NDTV, Hindustan Times, "
-           "CareerIndia. Drawn scenes \u2014 no AI images.")
+SOURCES = ("Sources: Reuters, BBC, Al Jazeera, AP, AFP, CNN, KCNA, "
+           "NHS England, The Times, Le Monde, Nature, Sky TG24, CHOICE, "
+           "ABC, UN News, Malay Mail, WSJ, Spaceflight Now, Launch "
+           "Library 2, Yonhap, myKhel, Chess.com. Drawn scenes "
+           "\u2014 no AI images.")
 FOOTNOTE = ("All 32 stories occurred or broke on Friday 4 December 2026 "
             "(any time zone). Illustrations are drawn editorial artwork.")
 LEGEND = ("CONFIRMED 2+ outlets \u00b7 OFFICIAL agency/data \u00b7 REPORTED "
           "aid/local tally \u00b7 CLAIM unverified")
 
 # ---------------------------------------------------------------- timeline
-# 6 beats, every one clock-timed in UTC, every one a verified fact
-# (stories.md). Two prompt candidates FAILED verification and were
-# swapped: 12:30 payrolls was wrong (13:30 UTC, 8:30 ET in December
-# EST); 07:00 Asian rally had no verified time; 00:00 Kyiv mourning
-# had no verified UTC time (midnight Kyiv = 22:00 UTC 3 Dec).
-
+# 6 beats: a labelled day arc (DAWN / MORNING / AFTERNOON / TONIGHT)
+# plus a UTC clock where one exists. (arc, clock, text); the arc
+# labels ARE the time for the dawn/morning/tonight beats, as on the
+# #1 page. All verified pool facts (stories.md).
 TIMELINE = [
-    ("12:55", "Falcon 9 CHORUS lifts off"),
-    ("13:30", "US jobs report due"),
-    ("14:00", "Chess Game 9"),
-    ("14:30", "Bolton sentencing"),
-    ("19:10", "Trump at TSMC"),
-    ("20:02", "Falcon 9 NROL-132 lifts off"),
+    ("DAWN", "", "Kim crosses home by train"),
+    ("MORNING", "", "Italy strike halts trains"),
+    ("", "13:30", "US jobs report due"),
+    ("AFTERNOON", "14:30", "Bolton sentencing"),
+    ("", "19:10", "Trump at TSMC"),
+    ("TONIGHT", "20:02", "Falcon 9 NROL-132 lifts off"),
 ]
 
 # DATE CHECK — 9 independently verified wrong-date items (stories.md),
@@ -867,8 +932,9 @@ DATE_CHECK_LINES = [
 ]
 
 # ---------------------------------------------------------------- map
-# Stylised continents (normalised coords) + numbered pins 1-13 (v8
-# numbering: 3 Hormuz, 5 Tokyo, 10 China coast, 13 Bitcoin global).
+# Stylised continents (normalised coords) + numbered pins 1-13 (v9
+# numbering: 4 Italy, 5 Sydney, 6 Woolworths, 7 England, 8 Maryland,
+# 9 Caracas, 10 Europe, 11 Geneva, 13 Arizona).
 
 CONTINENTS = [
     [(0.04, 0.18), (0.10, 0.10), (0.20, 0.08), (0.28, 0.13),
@@ -899,12 +965,13 @@ CONTINENTS = [
 # drawn with a leader line back to it.
 PINS = {
     1: (0.583, 0.241, None), 2: (0.845, 0.29, (0.02, -0.12)),
-    3: (0.66, 0.42, None), 4: (0.095, 0.30, None),
-    5: (0.905, 0.28, None), 6: (0.50, 0.234, None),
-    7: (0.84, 0.47, None), 8: (0.72, 0.88, None),
-    9: (0.74, 0.46, None), 10: (0.84, 0.36, None),
-    11: (0.21, 0.31, None), 12: (0.61, 0.36, None),
-    13: (0.42, 0.10, None),
+    3: (0.66, 0.42, None), 4: (0.52, 0.27, None),
+    5: (0.93, 0.67, None), 6: (0.88, 0.71, None),
+    7: (0.495, 0.235, (-0.035, -0.09)),
+    8: (0.22, 0.28, None), 9: (0.27, 0.48, None),
+    10: (0.56, 0.20, (0.05, -0.07)),
+    11: (0.505, 0.225, (0.045, -0.02)),
+    12: (0.74, 0.46, None), 13: (0.095, 0.30, None),
 }
 
 
@@ -940,7 +1007,7 @@ def draw_map(d, x, y, w, h):
 
 def draw_lead(d, x, y, w, h, num, st):
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=CARD_LINE)
-    V8_SCENES[num](d, x + 1, y + 1, w - 2, 78)
+    V9_SCENES[num](d, x + 1, y + 1, w - 2, 78)
     num_circle(d, x + 15, y + 15, num)
     pill(d, x + w - 5, y + 5, st["pill"], RED, size=9)
     ky = y + 83
@@ -968,7 +1035,7 @@ def draw_lead(d, x, y, w, h, num, st):
 
 def draw_medium(d, x, y, w, h, num, st):
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=CARD_LINE)
-    V8_SCENES[num](d, x + 1, y + 1, w - 2, 62)
+    V9_SCENES[num](d, x + 1, y + 1, w - 2, 62)
     num_circle(d, x + 14, y + 14, num, r=10)
     pill(d, x + w - 5, y + 5, st["pill"], RED, size=8)
     ky = y + 68
@@ -1032,8 +1099,8 @@ def build():
     d.text((MARGIN + 10, my + 22), "Friday 4 December 2026",
            font=dfont(hsize), fill=(255, 255, 255))
     sub = ("Kyiv mourns its dead \u00b7 Kim rides home at dawn \u00b7 "
-           "Iran claims Hormuz mine hits \u00b7 SoftBank whipsaws "
-           "\u221210.3%")
+           "Iran claims Hormuz mine hits \u00b7 Italy strike halts "
+           "trains")
     sf = fit_oneline(d, sub, [13, 12, 11], CW - 20, tag="masthead sub-line")
     d.text((MARGIN + 10, my + 74), sub, font=sf, fill=(220, 228, 240))
     d.rectangle([MARGIN, my + mh - 3, MARGIN + CW, my + mh], fill=RED)
@@ -1072,18 +1139,23 @@ def build():
     y = ly + lh + 4
     assert y == 354, y
 
-    # --- timeline strip: the day's spine, 6 clock-timed beats (UTC)
+    # --- timeline strip: the day's spine, a labelled day arc
+    # (DAWN / MORNING / AFTERNOON / TONIGHT + UTC clocks)
     ty, th = y, 26
     d.rectangle([MARGIN, ty, MARGIN + CW, ty + th],
                 fill=(242, 234, 214), outline=CARD_LINE)
-    # measure the whole strip, then draw it centred, bold times
+    # measure the whole strip, then draw it centred: arc labels
+    # in red bold, UTC clocks in ink bold, beat text regular
     tf_b, tf_r = font(8), font(8, bold=False)
     sep = "  \u25c6  "
     label = "THE DAY IN UTC"
     total = d.textlength(label, font=tf_b) + d.textlength(sep, font=tf_r)
-    for t, txt in TIMELINE:
-        total += (d.textlength(t, font=tf_b) + d.textlength(" ", font=tf_r)
-                  + d.textlength(txt, font=tf_r))
+    for arc, clock, txt in TIMELINE:
+        if arc:
+            total += d.textlength(arc, font=tf_b) + d.textlength(" ", font=tf_r)
+        if clock:
+            total += d.textlength(clock, font=tf_b) + d.textlength(" ", font=tf_r)
+        total += d.textlength(txt, font=tf_r)
     total += d.textlength(sep, font=tf_r) * (len(TIMELINE) - 1)
     assert total <= CW - 16, f"timeline too wide: {total}"
     tx = MARGIN + (CW - total) // 2
@@ -1091,12 +1163,19 @@ def build():
     tx += d.textlength(label, font=tf_b)
     d.text((tx, ty + 8), sep, font=tf_r, fill=RED)
     tx += d.textlength(sep, font=tf_r)
-    for i, (t, txt) in enumerate(TIMELINE):
-        d.text((tx, ty + 8), t, font=tf_b, fill=INK)
-        tx += d.textlength(t, font=tf_b)
-        d.text((tx, ty + 8), " " + txt, font=tf_r, fill=BODY)
-        tx += (d.textlength(" ", font=tf_r)
-               + d.textlength(txt, font=tf_r))
+    for i, (arc, clock, txt) in enumerate(TIMELINE):
+        if arc:
+            d.text((tx, ty + 8), arc, font=tf_b, fill=RED)
+            tx += d.textlength(arc, font=tf_b)
+            d.text((tx, ty + 8), " ", font=tf_r, fill=BODY)
+            tx += d.textlength(" ", font=tf_r)
+        if clock:
+            d.text((tx, ty + 8), clock, font=tf_b, fill=INK)
+            tx += d.textlength(clock, font=tf_b)
+            d.text((tx, ty + 8), " ", font=tf_r, fill=BODY)
+            tx += d.textlength(" ", font=tf_r)
+        d.text((tx, ty + 8), txt, font=tf_r, fill=BODY)
+        tx += d.textlength(txt, font=tf_r)
         if i < len(TIMELINE) - 1:
             d.text((tx, ty + 8), sep, font=tf_r, fill=RED)
             tx += d.textlength(sep, font=tf_r)
