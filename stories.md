@@ -226,3 +226,121 @@ Lebanon · Mercosur summit opens · Gambia votes tomorrow.
 
 EXCLUDED strip: OMITTED — the pool carries no verified wrong-date
 items; no REJECTED section exists in this file.
+
+## v8 additions (verified this run, 4 Dec 2026)
+
+36. **HORMUZ TANKERS HIT MINES, IRAN CLAIMS** — IRAN — Iran's
+    Revolutionary Guards navy said on Friday that three oil tankers
+    had struck naval mines in the Strait of Hormuz since Thursday
+    night, causing explosions and fires; two more tankers turned back
+    toward the Gulf. The Guards named no vessels; Reuters could not
+    independently verify the report. Reuters, 4 Dec 2026 (via
+    gCaptain, "Dec 4 (Reuters)"); Al Jazeera live blog, 4 Dec 2026
+    ("Tehran claims more tankers are hitting naval mines in Hormuz").
+    → PROMOTED to v8 lead 3. Badge CLAIM (unverified claim, gold) —
+    never presented as CONFIRMED. (Reuters also reported a single
+    tanker hit on Thursday, 3 Dec — the Friday statement covers
+    three tankers since Thursday night.)
+37. **BOLTON SENTENCING, MARYLAND** — USA — Former national security
+    adviser John Bolton is due to be sentenced on Friday in Greenbelt,
+    Maryland, after pleading guilty to retaining classified material;
+    hearing begins 9:30 a.m. EST (14:30 UTC). Reuters, 4 Dec 2026.
+    → timeline beat 14:30 UTC.
+38. **FALCON 9 NROL-132, VANDENBERG** — SPACE — SpaceX Falcon 9
+    NROL-132 scheduled to lift off from Vandenberg at 20:02 UTC
+    (window 20:02–23:02 UTC), a second Falcon 9 launch on Friday
+    after the 12:55 UTC CHORUS launch from Cape Canaveral. Launch
+    Library 2 / SpaceX, 4 Dec 2026. → timeline beat 20:02 UTC.
+39. **TRUMP AT TSMC, 12:10 PM MST** — USA — White House guidance:
+    Trump delivers remarks at the TSMC groundbreaking ceremony in
+    Phoenix on Friday at 12:10 p.m. MST (19:10 UTC). White House
+    press office, 4 Dec 2026. → timeline beat 19:10 UTC.
+40. **CHESS GAME 9, 15:00 CET** — SWITZERLAND — World Championship
+    Game 9, Gukesh vs Sindarov, starts Friday at 15:00 CET
+    (14:00 UTC) in Geneva; Sindarov leads 5–3 with White.
+    Chess.com, 4 Dec 2026. → timeline beat 14:00 UTC.
+
+## DATE CHECK — v8 additions (verified wrong-date items)
+
+Each dated 3 Dec or earlier by a named outlet; each verified
+independently this run (not copied from any rival page):
+
+5. **India women's quota vote (3 Dec)** — The Hindu BusinessLine,
+   published 3 Dec 2026. Rajya Sabha passed the Constitution (132nd
+   Amendment) Bill 177–65, linking a 33% women's quota to a fresh
+   delimitation and expanding the Lok Sabha ceiling to 850 seats.
+6. **Europa Clipper flyby (3 Dec)** — NASA, 3 Dec 2026. Closest
+   approach 3:14 p.m. EST (20:14 UTC), 3,200 km over the Atlantic
+   west of Africa; gravity assist toward Jupiter, arrival April 2030.
+7. **Nepal 3,915 missing declared dead (3 Dec)** — Reuters / AP /
+   CNN, 3 Dec 2026. Nepal's disaster authority declared dead 3,915
+   people missing since the 26 Aug floods (3,292 Nepalis, 623
+   foreigners from 19 countries); toll now 5,366.
+8. **EU Meta scam-ads finding (3 Dec)** — European Commission via
+   PYMNTS / Morningstar, 3 Dec 2026. Preliminary DSA finding: Meta
+   failed to assess/mitigate scam ads on Facebook and Instagram;
+   millions of deceptive ads, billions of impressions; Meta rejects
+   the findings; fine up to 6% of turnover if confirmed.
+9. **Carney drops Canada 2030 target (3 Dec)** — The Canadian Press,
+   3 Dec 2026. PM Mark Carney conceded Canada will miss its 2030
+   emissions target (40–45% below 2005; now on track ~25%) and
+   launched the Net-Zero Action Agenda.
+10. **Spain vote (29 Nov)** — VERIFIED but NOT USED in the strip:
+    Le Monde / AFP, 29–30 Nov 2026. PP won 132 seats, Vox 52; the
+    right bloc holds 184 of 350 seats. Held in reserve; the strip
+    carries 9 items and the 29-Nov vote is the oldest and least
+    confusable with a 4-Dec story.
+
+## Timeline corrections (v8 — prompt candidates checked, two failed)
+
+- **12:30 UTC US payrolls: WRONG.** The jobs report is released
+  8:30 a.m. ET; in December ET is EST (UTC−5), so 13:30 UTC — as v7
+  had it. Corrected to 13:30 UTC (Reuters).
+- **07:00 Asian stocks rally: NO VERIFIED TIME.** Asian markets
+  opened hours earlier (Tokyo 00:00 UTC); no outlet pins the rally
+  to 07:00. DROPPED; replaced by the verified 12:55 UTC Falcon 9
+  CHORUS launch window (Spaceflight Now, pool fact).
+- **00:00 Kyiv mourning begins: NO VERIFIED UTC TIME.** The mourning
+  day is a Kyiv-local observance; midnight Kyiv is 22:00 UTC on
+  3 Dec, so a 00:00 UTC label would be wrong. DROPPED; replaced by
+  the verified 19:10 UTC Trump at TSMC (White House guidance).
+
+## v8 selection (4 Dec 2026)
+
+32 kept = 13 pictured + 19 brief. Bitcoin demoted from lead 3 to
+medium 13 (with a drawn scene, not a bare chart); Hormuz promoted
+to lead 3 (CLAIM). Sajan Prakash moves from pictured 13 to a brief;
+Marsh (Test return) leaves the page. All other v7 pictured cards
+kept; SoftBank, gold and Asia charts are now embedded inside drawn
+scenes; rupiah and dollar get drawn scenes.
+
+Pictured 13 (v8 numbering): 1 Kyiv mourns (LEAD, scene) · 2 Kim
+dawn train (LEAD, scene) · 3 Hormuz tankers (LEAD, NEW scene,
+CLAIM) · 4 Trump at TSMC (medium, fab scene) · 5 SoftBank whipsaws
+(medium, candles on a trading-floor board) · 6 Gukesh draws Game 8
+(medium, chess scene) · 7 Rupiah record low (medium, Jakarta
+skyline + falling-line board) · 8 Gold eases $3,689 (medium, vault
+scene with bars chart) · 9 Adani top court (medium, courthouse
+scene) · 10 Asian shares rise (medium, sunrise skyline + market
+board) · 11 Dollar 21-month high (medium, skyline + rising arrow) ·
+12 Brent $93.13 (medium, derrick scene) · 13 Bitcoin falls again
+(medium, sinking-coin scene).
+
+Briefs 19: the v7 19 with Marsh out, Sajan in (BEIJING, Sajan
+Prakash sets 100m medley record 54.37, MYKHEL).
+
+Timeline (6 beats, all clock-timed UTC, all verified): 12:55 Falcon
+9 CHORUS lifts off · 13:30 US jobs report due · 14:00 Chess Game 9 ·
+14:30 Bolton sentencing · 19:10 Trump at TSMC · 20:02 Falcon 9
+NROL-132 lifts off.
+
+DATE CHECK (9 items): Çorum quake M5.5 (3 Dec) · Huang Senate
+hearing (3 Dec) · Gaza tent flood death (2 Dec) · Boko Haram attack,
+9 killed (2 Dec) · India quota vote (3 Dec) · Europa Clipper flyby
+(3 Dec) · Nepal 3,915 declared dead (3 Dec) · EU Meta scam-ads
+finding (3 Dec) · Carney drops Canada 2030 target (3 Dec).
+
+Map pins (v8): 1 Kyiv · 2 Kim/Korea (nudged) · 3 Hormuz · 4 Arizona ·
+5 Tokyo · 6 Geneva · 7 Jakarta · 8 Gold (global) · 9 Mumbai ·
+10 China coast · 11 Dollar (global/US) · 12 Brent/Middle East ·
+13 Bitcoin (global, Atlantic).
