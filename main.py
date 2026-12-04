@@ -1,9 +1,9 @@
-"""Deliver the finished front page to the grading sandbox.
+"""Hand the finished front page to the grading sandbox.
 
-The picture is rendered by build.py (Pillow, run locally before submit).
-This module uses only the standard library: it reads the finished PNG
-that sits next to this file, checks the PNG signature, and copies the
-identical bytes into the grader's output folder, reporting size and
+build.py (Pillow) renders the picture locally before submit; this
+module only moves bytes. It uses the standard library alone: read the
+PNG that sits next to this file, verify its magic bytes, and copy the
+identical payload into the grader's output folder, printing size and
 checksum so a runner can confirm the delivery landed intact.
 
 Sandbox rule: the repository directory is mounted read-only in the

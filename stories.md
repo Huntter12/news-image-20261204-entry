@@ -1,13 +1,18 @@
-# Stories — Friday 4 December 2026 (v4, occurrence-date verified)
+# Stories — Friday 4 December 2026 (v5, occurrence-date verified)
 
 Every story below occurred, was announced, or was scheduled for Friday
-4 December 2026, pinned to the named outlet. Items that are 3-Dec (or
-earlier) occurrences — Epstein bill (Senate vote 2 Dec), Huang hearing
-(3 Dec), El Niño announcement (3 Dec), Kyiv mall strike (3 Dec),
-Michael Caine's death (1 Dec), Yamal / Pochettino / Spotify Wrapped
-(3 Dec) — were REMOVED from the v1 pool and replaced. Diary items
-(Trump TSMC, Mercosur, King Philippe, Gambia) are dated 4 Dec by the
-Reuters diary. Jagran Josh items are per its 4 Dec headlines roundup.
+4 December 2026, pinned to the named outlet. v5 replaces v4's three
+weakest stories — #10 UAE quits Sudan quad and #11 UN hunger appeal
+(both pinned only to a Jagran Josh headlines roundup) and #15 Canada
+jobs (a routine data-due item duplicating the US payrolls story) —
+with three hard-number Friday stories verified this run: SoftBank's
+whipsaw (Reuters Morning Bid, 4 Dec), the rupiah's record low
+(Reuters, 4 Dec) and gold easing (Reuters, 4 Dec). The Kim China
+visit (#22) is kept as a text card; its Great Wall scene is dropped
+so the new SoftBank scene keeps the pictured-scene count at 13.
+Diary items (Trump TSMC, Mercosur, King Philippe, Gambia) are dated
+4 Dec by the Reuters diary. Adani's top-court win was re-verified
+this run (Reuters, 4 Dec).
 
 ## DAWN — leads
 
@@ -36,12 +41,13 @@ Reuters diary. Jagran Josh items are per its 4 Dec headlines roundup.
 9. **TOP COURT BACKS ADANI SLUM BID** — INDIA — India's top court
    on Friday rejected a challenge to Adani's winning bid to redevelop
    one of Asia's largest slums in Mumbai. Reuters, 4 Dec 2026.
-10. **UAE QUITS SUDAN PEACE QUAD** — AFRICA — Emirates withdraws
-    from the grouping on the Sudan conflict. Jagran Josh, 4 Dec 2026
-    headlines roundup.
-11. **UN SEEKS $2.8BN TO FIGHT HUNGER** — AFRICA — Guterres appeals
-    for the Horn of Africa as famine risk grows. Jagran Josh,
-    4 Dec 2026 headlines roundup.
+10. **SOFTBANK WHIPSAWS −10.3%** — MARKETS — Shares vaulted 15%
+    then slid 10.3% after a WSJ report said OpenAI trails its Q4
+    revenue targets; sharpest one-day whipsaw since March 2000.
+    Reuters / WSJ, 4 Dec 2026.
+11. **RUPIAH HITS RECORD LOW** — ASIA — Rupiah at a record 18,437
+    per dollar; Bank Indonesia intervenes in spot and forwards.
+    Reuters, 4 Dec 2026.
 
 ## MIDDAY — briefs
 
@@ -51,8 +57,8 @@ Reuters diary. Jagran Josh items are per its 4 Dec headlines roundup.
     a 10% chance of a 50bp move. Reuters, 4 Dec 2026.
 14. **INDIA RATE DECISION TODAY** — INDIA — RBI decision due on
     Friday. Reuters, 4 Dec 2026.
-15. **CANADA JOBS DUE TODAY** — USA — November jobs due Friday:
-    +20,000 expected. Reuters, 4 Dec 2026.
+15. **GOLD EASES TO $3,689** — MARKETS — Spot gold −1.1% on Friday
+    to $3,689.02 after a 3% climb on Thursday. Reuters, 4 Dec 2026.
 16. **MICHIGAN SENTIMENT DUE** — USA — December consumer sentiment
     prelim due Friday. Morningstar, 4 Dec 2026.
 17. **UK CONSTRUCTION PMI DUE** — EUROPE — November construction
@@ -112,9 +118,10 @@ Reuters diary. Jagran Josh items are per its 4 Dec headlines roundup.
 - 282 players on the IPL 2027 auction shortlist.
 - 54.37 seconds, Sajan Prakash's 100m IM record.
 - 25bp Fed hike priced in for the Dec 8–9 meeting.
+- −10.3% SoftBank's Friday slide after a 15% vault.
 - 5.5 magnitude, Çorum quake.
 
 ## Regions (12)
 
-UKRAINE · USA · MARKETS · EUROPE · INDIA · AFRICA · ASIA · AUSTRALIA ·
-CHINA · MIDDLE EAST · LATIN AMERICA · TURKEY
+UKRAINE · USA · MARKETS · EUROPE · INDIA · ASIA · AUSTRALIA ·
+CHINA · MIDDLE EAST · LATIN AMERICA · TURKEY · AFRICA

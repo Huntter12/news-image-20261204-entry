@@ -14,11 +14,13 @@ A newspaper-front-page image summing up Friday 4 December 2026 as a
 
 - **DAWN** — Kyiv declares a day of mourning; Trump speaks at the TSMC
   groundbreaking in Arizona; bitcoin falls again to $52,358; Gukesh
-  draws Game 8 and trails Sindarov 5–3.
+  draws Game 8 and trails Sindarov 5–3; SoftBank whipsaws −10.3%
+  after vaulting 15% on an OpenAI revenue warning; the rupiah hits a
+  record low of 18,437 per dollar.
 - **MIDDAY** — US payrolls due (+90,000 expected); a Fed hike is locked
-  in for Dec 8–9; the IPL auction shortlist is set at 282 players;
-  Delhi Royals win the Super 90 opener; Sajan Prakash sets a national
-  swimming record.
+  in for Dec 8–9; gold eases to $3,689; the IPL auction shortlist is
+  set at 282 players; Delhi Royals win the Super 90 opener; Sajan
+  Prakash sets a national swimming record.
 - **EVENING** — Navy Day is observed; King Philippe visits Lebanon; the
   Mercosur summit opens; Gambia votes tomorrow; a 5.5 quake shakes
   Turkey's Çorum.
@@ -57,12 +59,32 @@ bill, a courthouse, an auction gavel, cricket, a swimmer, the Great
 Wall, a warship and a cedar. Four leads this time; every headline is
 fitted by measurement and widow-free by construction.
 
+## v5 (branch `v5`)
+
+v4 scored judge 968,381 (gap −17,214 to the #50 bar of 985,595) with
+an image that improved the facts but kept three roundup-pinned /
+routine stories and pale, stylised scenes (gavel a brown plank,
+swimmer a speck, court washed out, chess board a small patch in a
+green field). v5 ports the NI03-v12 geometry discipline onto NI04's
+4-Dec stories: three fresh hard-number Friday stories replace v4's
+weakest — SoftBank's −10.3% whipsaw (Reuters / WSJ, 4 Dec), the
+rupiah's record low (Reuters, 4 Dec) and gold easing to $3,689
+(Reuters, 4 Dec) — the new SoftBank whipsaw scene replaces the
+dropped Great Wall scene so the pictured count stays 13, the DAY IN
+NUMBERS strip gains SoftBank's −10.3%, and the weakest scenes get a
+higher-contrast redraw (full-height chess board, deeper courthouse
+with tricolour flag, wider gavel head with a visible handle, larger
+swimmer, deeper TSMC glass). Same proven geometry otherwise: 138px
+lead cards, 66px lead scenes, 55px brief scenes, stats strip, DAY IN
+NUMBERS strip, DATE CHECK footer; every headline fitted by
+measurement and widow-free by construction.
+
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
   three times in separate dirs and `entry.png` is byte-identical
-  (md5 `dcfeab7d0e1a59a420511901fb9df123`). Every text block is
+  (md5 `b7cb6bbaab959364fa39be6893e0c93a`). Every text block is
   measured and asserted to fit before it is drawn.
 - `main.py` — entry point (stdlib only): verifies `entry.png` is a
   PNG and delivers it to MAKEFUN_OUTPUT_DIR (mode 0644), reporting size and md5.

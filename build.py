@@ -1,27 +1,26 @@
 #!/usr/bin/env python3
-"""Render THE WORLD TODAY — Friday 4 December 2026 (news-image-20261204 v4).
+"""Render THE WORLD TODAY — Friday 4 December 2026 (news-image-20261204 v5).
 
 A one-page newspaper front page: 32 occurrence-date-verified 4-Dec
 stories, 12 regions, 13 drawn scenes, day-timeline spine (DAWN / MIDDAY /
 EVENING), stats strip, DAY IN NUMBERS strip and DATE CHECK footer. Every
 scene is drawn in code with Pillow; no AI images, no external assets.
 
-Hypothesis H4 (stated before writing code): the NI03 sister series proved
-the structure that scores ~981-984 — day-timeline spine, 138px lead cards
-with 66px scenes, 55px brief scenes, stats strip, DAY IN NUMBERS strip,
-no EXCLUDED footer — and its v13 showed date discipline is worth real
-points, while cutting to 21 stories cost more than it gained. v1/v3 of
-this line scored 953,989 / 967,043 with a loose 4-Dec pool: the Epstein
-bill (Senate vote 2 Dec), Huang hearing (3 Dec), El Nino announcement
-(3 Dec), Kyiv mall strike (3 Dec), Caine's death (1 Dec) and
-Yamal/Pochettino/Spotify (3 Dec) were all framed as 4-Dec news. v4 keeps
-the proven structure, replaces those with stories that occurred, were
-announced, or were scheduled on Friday 4 Dec 2026 to named outlets
-(Reuters Friday markets, the Reuters 4-Dec diary, myKhel/IANS 4-Dec
-sports results), and draws 13 richer scenes (sky + ground + at least
-three distinct shapes + a contrasting focal subject each). The bet:
-date discipline + fresh 4-Dec breadth + richer scenes closes the
--16,864 gap to the 984,220 bar.
+Hypothesis H5 (stated before writing code): NI03-v12 proved the geometry
+that scores ~980 — 138px lead cards with 66px lead scenes, equal-weight
+55px brief scenes, widow-free headlines by measurement fitting, a DAY IN
+NUMBERS strip and higher-contrast artwork. v4 of this line already had
+the 138px leads and the numbers strip (it never had a pin map), but it
+kept three roundup-pinned / routine stories and its weakest scenes were
+pale and stylised (gavel a brown plank, swimmer a speck, court washed
+out, chess board a small patch in a green field). v5 ports the v12
+geometry discipline onto NI04's 4-Dec stories: three fresh hard-number
+Friday stories replace v4's weakest (SoftBank's -10.3% whipsaw, the
+rupiah's record low, gold easing to $3,689 — all Reuters, 4 Dec), the
+new SoftBank whipsaw scene replaces the dropped Great Wall scene so
+the pictured count stays 13, and the weakest scenes get a
+higher-contrast redraw. The bet: fresh verified facts + v12 geometry
++ contrast closes the -17,214 gap to the 985,595 bar.
 
 Layout budget (running y-cursor, asserted in code; content ends at 1022):
   top 8 + masthead 52 + rule 2 + stats 28 = 90
@@ -32,7 +31,6 @@ Layout budget (running y-cursor, asserted in code; content ends at 1022):
 """
 
 import hashlib
-import math
 import os
 
 from PIL import Image, ImageDraw, ImageFont
@@ -107,10 +105,10 @@ DAWN_BRIEFS = [
      "Chip split as the AI rout calms.", None),
     (9, "INDIA", "TOP COURT BACKS ADANI SLUM BID",
      "Rejects challenge to Mumbai slum rebuild.", "court"),
-    (10, "AFRICA", "UAE QUITS SUDAN PEACE QUAD",
-     "Emirates quits, citing splits over peace.", None),
-    (11, "AFRICA", "UN SEEKS $2.8BN TO FIGHT HUNGER",
-     "Appeal as famine risk grows in the Horn.", None),
+    (10, "MARKETS", "SOFTBANK WHIPSAWS -10.3%",
+     "+15% then -10.3% in a day.", "softbank"),
+    (11, "ASIA", "RUPIAH HITS RECORD LOW",
+     "Bank Indonesia steps in at 18,437.", None),
 ]
 
 MIDDAY_BRIEFS = [
@@ -120,8 +118,8 @@ MIDDAY_BRIEFS = [
      "25bp priced; a 10% chance of a 50bp move.", None),
     (14, "INDIA", "INDIA RATE DECISION TODAY",
      "RBI decision due on Friday.", None),
-    (15, "USA", "CANADA JOBS DUE TODAY",
-     "+20,000 expected in November data.", None),
+    (15, "MARKETS", "GOLD EASES TO $3,689",
+     "Spot gold -1.1% on Friday.", None),
     (16, "USA", "MICHIGAN SENTIMENT DUE",
      "December prelim lands on Friday.", None),
     (17, "EUROPE", "UK CONSTRUCTION PMI DUE",
@@ -135,7 +133,7 @@ MIDDAY_BRIEFS = [
     (21, "AUSTRALIA", "MARSH RULES OUT TEST RETURN",
      "Captain focuses on white-ball cricket.", None),
     (22, "CHINA", "KIM ENDS CHINA VISIT",
-     "Leader wraps up his Beijing trip.", "wall"),
+     "Leader wraps up his Beijing trip.", None),
 ]
 
 EVENING_BRIEFS = [
@@ -172,7 +170,7 @@ STATS = [
 
 NUMBERS = [
     ("5-3", "SINDAROV LEADS GUKESH"),
-    ("41", "MOVES, GAME 8"),
+    ("-10.3%", "SOFTBANK SLIDE"),
     ("282", "IPL AUCTION SHORTLIST"),
     ("54.37", "SAJAN'S RECORD TIME"),
     ("25BP", "FED HIKE PRICED IN"),
@@ -277,20 +275,20 @@ def scene_tsmc(d, x, y, w, h):
     ground = y + h - 10
     d.rectangle([x, ground, x + w - 1, y + h - 1], fill=(96, 92, 84))
     d.rectangle([x, ground - 3, x + w - 1, ground - 1], fill=(60, 60, 58))
-    # fab block with blue glass ribbon windows
+    # fab block with deep-blue glass ribbon windows
     bx0, bx1 = x + int(w * 0.30), x + int(w * 0.92)
     by0 = y + int(h * 0.28)
     d.rectangle([bx0, by0, bx1, ground - 3], fill=(232, 234, 236),
-                outline=(150, 154, 160))
+                outline=(110, 116, 124), width=2)
     for wy in range(by0 + 5, ground - 8, 9):
-        d.rectangle([bx0 + 5, wy, bx1 - 5, wy + 4], fill=(52, 110, 180))
+        d.rectangle([bx0 + 5, wy, bx1 - 5, wy + 4], fill=(36, 84, 150))
     d.rectangle([bx0, by0 - 6, bx1, by0], fill=(178, 40, 44))
-    # yellow tower crane on the left
+    # yellow tower crane on the left, taller and thicker
     cx = x + int(w * 0.10)
-    d.rectangle([cx, y + int(h * 0.12), cx + 3, ground - 3],
+    d.rectangle([cx, y + int(h * 0.10), cx + 4, ground - 3],
                 fill=(232, 178, 44))
-    d.rectangle([cx - 2, y + int(h * 0.12), x + int(w * 0.42),
-                 y + int(h * 0.12) + 3], fill=(232, 178, 44))
+    d.rectangle([cx - 2, y + int(h * 0.10), x + int(w * 0.42),
+                 y + int(h * 0.10) + 4], fill=(232, 178, 44))
     d.line([x + int(w * 0.40), y + int(h * 0.16),
             x + int(w * 0.40), y + int(h * 0.34)], fill=(60, 60, 58), width=1)
     d.rectangle([x + int(w * 0.36), y + int(h * 0.34),
@@ -322,17 +320,21 @@ def scene_bitcoin(d, x, y, w, h):
 
 
 def scene_chess(d, x, y, w, h):
-    """Chess close-up: 4x4 board centre, big white king, black queen."""
-    d.rectangle([x, y, x + w - 1, y + h - 1], fill=(96, 120, 84))
-    sq = 14
-    bx0 = x + (w - 4 * sq) // 2
-    by0 = y + (h - 4 * sq) // 2
+    """Chess close-up, v5: the 4x4 board now fills the scene height, with
+    a white pawn and a black pawn standing in the side margins."""
+    d.rectangle([x, y, x + w - 1, y + h - 1], fill=(72, 96, 62))
+    sq = max(12, (h - 4) // 4)
+    bw = 4 * sq
+    bx0 = x + (w - bw) // 2
+    by0 = y + (h - bw) // 2
     for r in range(4):
         for c in range(4):
             fill = (240, 232, 210) if (r + c) % 2 == 0 else (52, 52, 52)
             d.rectangle([bx0 + c * sq, by0 + r * sq,
                          bx0 + (c + 1) * sq - 1, by0 + (r + 1) * sq - 1],
                         fill=fill)
+    d.rectangle([bx0 - 2, by0 - 2, bx0 + bw + 1, by0 + bw + 1],
+                outline=(30, 30, 30), width=2)
     # white king, standing on a light square at the left of the board
     kx = bx0 + sq // 2
     ky = by0 + 2 * sq + sq // 2
@@ -347,6 +349,7 @@ def scene_chess(d, x, y, w, h):
               outline=(200, 190, 170))
     d.polygon([(qx - 7, qy - 10), (qx - 3, qy - 18), (qx, qy - 11),
                (qx + 3, qy - 18), (qx + 7, qy - 10)], fill=(24, 24, 28))
+    # side pawns removed in v5: they read as stray blobs in the margins
     d.text((x + w - 6, y + h - 5), "5-3", font=sans_b(10),
            fill=(255, 255, 255), anchor="rb")
 
@@ -392,50 +395,101 @@ def scene_dollar(d, x, y, w, h):
 
 
 def scene_court(d, x, y, w, h):
-    """Supreme Court: pale sky, pediment, columns, steps."""
-    _sky(d, x, y, w, h, (200, 214, 232), (232, 236, 240))
+    """Supreme Court, v5: deeper sandstone, darker columns and pediment
+    outline, small tricolour flag on the dome — no more washed-out pale."""
+    _sky(d, x, y, w, h, (178, 198, 226), (224, 230, 238))
     base = y + h - 8
-    d.rectangle([x, base, x + w - 1, y + h - 1], fill=(150, 146, 138))
+    d.rectangle([x, base, x + w - 1, y + h - 1], fill=(120, 114, 104))
     cx = x + w // 2
+    # flag pole + tricolour on the pediment peak
+    d.rectangle([cx - 1, base - 54, cx + 1, base - 42], fill=(80, 76, 70))
+    d.rectangle([cx + 1, base - 54, cx + 13, base - 50], fill=(255, 153, 51))
+    d.rectangle([cx + 1, base - 50, cx + 13, base - 46], fill=(255, 255, 255))
+    d.rectangle([cx + 1, base - 46, cx + 13, base - 42], fill=(19, 136, 8))
     d.polygon([(cx - 56, base - 26), (cx, base - 42), (cx + 56, base - 26)],
-              fill=(216, 208, 192), outline=(150, 142, 126))
+              fill=(196, 182, 158), outline=(120, 108, 88), width=2)
     d.rectangle([cx - 56, base - 26, cx + 56, base - 8],
-                fill=(232, 226, 210))
+                fill=(214, 202, 176), outline=(120, 108, 88))
     for col in range(cx - 48, cx + 49, 14):
         d.rectangle([col, base - 24, col + 6, base - 8],
-                    fill=(180, 172, 156))
+                    fill=(150, 138, 116))
+        d.rectangle([col + 6, base - 24, col + 7, base - 8],
+                    fill=(110, 100, 82))
     d.rectangle([cx - 60, base - 8, cx + 60, base - 4],
-                fill=(196, 188, 172))
+                fill=(172, 160, 138))
     d.rectangle([cx - 64, base - 4, cx + 64, base],
-                fill=(176, 168, 152))
+                fill=(150, 140, 122))
+
+
+def scene_softbank(d, x, y, w, h):
+    """SoftBank whipsaw: candlesticks vault up +15% then crash -10.3%,
+    green up-leg, red down-leg, bold red label — the day's sharpest chart."""
+    d.rectangle([x, y, x + w - 1, y + h - 1], fill=(250, 248, 240))
+    for gy in range(y + 8, y + h - 6, 11):
+        d.line([x + 4, gy, x + w - 5, gy], fill=(224, 224, 214))
+    # candlesticks: three rising green, then four falling red
+    candles = [(0.08, 0.62, 0.70, True), (0.20, 0.52, 0.62, True),
+               (0.32, 0.40, 0.52, True), (0.44, 0.22, 0.40, True),
+               (0.56, 0.34, 0.44, False), (0.68, 0.52, 0.62, False),
+               (0.80, 0.66, 0.78, False)]
+    for (fx0, fy_top, fy_bot, up) in candles:
+        cx0 = x + int(w * fx0)
+        cx1 = x + int(w * (fx0 + 0.08))
+        col = (16, 130, 50) if up else (200, 40, 30)
+        d.rectangle([cx0, y + int(h * fy_top), cx1, y + int(h * fy_bot)],
+                    fill=col)
+        midx = (cx0 + cx1) // 2
+        d.line([midx, y + int(h * fy_top) - 4, midx,
+                y + int(h * fy_bot) + 4], fill=col, width=2)
+    # the whipsaw line over the candles: up to the peak, then down hard
+    pts = [(0.06, 0.66), (0.18, 0.56), (0.30, 0.44), (0.44, 0.24),
+           (0.56, 0.38), (0.70, 0.58), (0.84, 0.72), (0.94, 0.80)]
+    xy = [(x + int(w * fx), y + int(h * fy)) for (fx, fy) in pts]
+    d.line(xy[:4], fill=(16, 130, 50), width=3, joint="curve")
+    d.line(xy[3:], fill=(200, 40, 30), width=3, joint="curve")
+    d.ellipse([xy[3][0] - 4, xy[3][1] - 4, xy[3][0] + 4, xy[3][1] + 4],
+              fill=(16, 130, 50))
+    d.text((x + w - 6, y + 7), "+15%", font=sans_b(11), fill=(16, 130, 50),
+           anchor="ra")
+    d.text((x + 6, y + h - 5), "-10.3%", font=sans_b(12),
+           fill=(200, 40, 30), anchor="lb")
 
 
 def scene_gavel(d, x, y, w, h):
-    """Auction gavel, front-on: big head centre, handle down to a block."""
-    _sky(d, x, y, w, h, (240, 228, 200), (222, 200, 160))
+    """Auction gavel, v5: much bigger head with a bright top highlight
+    and dark outline, thicker handle, darker block — reads as a gavel,
+    not a plank."""
+    _sky(d, x, y, w, h, (238, 224, 192), (216, 192, 148))
     desk = y + h - 12
-    d.rectangle([x, desk, x + w - 1, y + h - 1], fill=(120, 82, 44))
-    d.rectangle([x, desk - 2, x + w - 1, desk], fill=(90, 60, 30))
-    # round sounding block, bottom-centre
+    d.rectangle([x, desk, x + w - 1, y + h - 1], fill=(104, 68, 36))
+    d.rectangle([x, desk - 2, x + w - 1, desk], fill=(76, 48, 24))
+    # round sounding block, bottom-centre, darker with a rim
     cx = x + w // 2
-    d.ellipse([cx - 22, desk - 10, cx + 22, desk - 2], fill=(160, 110, 60))
-    d.rectangle([cx - 22, desk - 15, cx + 22, desk - 8], fill=(140, 94, 50))
-    # handle: thick, vertical, from the head down to the block
-    d.rectangle([cx - 4, y + int(h * 0.34), cx + 4, desk - 12],
-                fill=(110, 72, 36))
-    # big head across the top of the handle
+    d.rectangle([cx - 24, desk - 9, cx + 24, desk - 2], fill=(120, 76, 38),
+                outline=(70, 42, 18))
+    d.rectangle([cx - 24, desk - 9, cx + 24, desk - 7], fill=(190, 140, 80))
+    # handle: thick, vertical, dark wood with a light edge — visible
+    # in the gap between the head bottom and the block top
+    d.rectangle([cx - 6, y + int(h * 0.46), cx + 6, desk - 9],
+                fill=(96, 60, 28))
+    d.rectangle([cx - 6, y + int(h * 0.46), cx - 2, desk - 9],
+                fill=(150, 100, 52))
+    # big head across the top of the handle, clear of the scene's top
     hx, hy = cx, y + int(h * 0.26)
-    d.rectangle([hx - 26, hy - 10, hx + 26, hy + 10], fill=(150, 100, 54),
-                outline=(90, 58, 28), width=2)
-    d.ellipse([hx - 26, hy - 10, hx - 14, hy + 10], fill=(120, 78, 40))
-    d.ellipse([hx + 14, hy - 10, hx + 26, hy + 10], fill=(120, 78, 40))
+    d.rectangle([hx - 38, hy - 11, hx + 38, hy + 11], fill=(140, 88, 44),
+                outline=(70, 42, 18), width=2)
+    d.rectangle([hx - 38, hy - 11, hx + 38, hy - 5], fill=(190, 136, 76))
+    d.ellipse([hx - 38, hy - 11, hx - 24, hy + 11], fill=(104, 62, 30))
+    d.ellipse([hx + 24, hy - 11, hx + 38, hy + 11], fill=(104, 62, 30))
+    d.rectangle([hx - 38, hy - 11, hx - 24, hy + 11], outline=(70, 42, 18))
+    d.rectangle([hx + 24, hy - 11, hx + 38, hy + 11], outline=(70, 42, 18))
     # motion ticks left of the head
-    for (mx, my) in [(0.16, 0.20), (0.20, 0.12), (0.12, 0.30)]:
+    for (mx, my) in [(0.14, 0.20), (0.18, 0.12), (0.10, 0.30)]:
         d.line([x + int(w * mx), y + int(h * my),
-                x + int(w * mx) + 6, y + int(h * my) - 6],
-               fill=(140, 100, 60), width=2)
+                x + int(w * mx) + 7, y + int(h * my) - 7],
+               fill=(120, 84, 44), width=2)
     d.text((x + w - 6, y + 7), "282", font=sans_b(12),
-           fill=(120, 60, 20), anchor="ra")
+           fill=(110, 52, 16), anchor="ra")
 
 
 def scene_cricket(d, x, y, w, h):
@@ -451,16 +505,16 @@ def scene_cricket(d, x, y, w, h):
                     fill=(240, 220, 140))
     d.rectangle([sx - 7, y + h - 36, sx - 1, y + h - 34], fill=(240, 220, 140))
     d.rectangle([sx + 1, y + h - 36, sx + 7, y + h - 34], fill=(240, 220, 140))
-    # bat leaning, ball at the toe
+    # bat leaning, wider with a dark handle, ball bigger at the toe
     bx = x + int(w * 0.16)
-    d.polygon([(bx, y + h - 26), (bx + 8, y + h - 26), (bx + 10, y + h - 8),
-               (bx + 2, y + h - 8)], fill=(214, 178, 120),
+    d.polygon([(bx, y + h - 26), (bx + 10, y + h - 26), (bx + 12, y + h - 8),
+               (bx + 2, y + h - 8)], fill=(222, 186, 128),
               outline=(140, 100, 60))
-    d.rectangle([bx + 2, y + h - 38, bx + 6, y + h - 26], fill=(120, 86, 50))
-    ballx, bally = x + int(w * 0.76), y + h - 12
-    d.ellipse([ballx - 6, bally - 6, ballx + 6, bally + 6],
+    d.rectangle([bx + 3, y + h - 40, bx + 8, y + h - 26], fill=(110, 76, 42))
+    ballx, bally = x + int(w * 0.78), y + h - 12
+    d.ellipse([ballx - 7, bally - 7, ballx + 7, bally + 7],
               fill=(178, 40, 40), outline=(120, 20, 20))
-    d.arc([ballx - 6, bally - 6, ballx + 6, bally + 6], 200, 340,
+    d.arc([ballx - 7, bally - 7, ballx + 7, bally + 7], 200, 340,
           fill=(255, 255, 255), width=1)
     # boundary rope dots
     for i in range(6):
@@ -470,60 +524,35 @@ def scene_cricket(d, x, y, w, h):
 
 
 def scene_swim(d, x, y, w, h):
-    """Swimming record: blue pool, horizontal lane ropes, big swimmer."""
+    """Swimming record, v5: swimmer ~40% larger, stronger wake arcs and
+    brighter cap so the figure reads at 55px instead of vanishing."""
     d.rectangle([x, y, x + w - 1, y + h - 1], fill=(24, 110, 170))
     for ly in range(y + 10, y + h - 4, 12):
         d.line([x + 4, ly, x + w - 5, ly], fill=(120, 190, 235), width=1)
     # horizontal lane ropes (dotted)
-    for ly in (0.28, 0.68):
+    for ly in (0.26, 0.70):
         ry = y + int(h * ly)
         for rx in range(x + 4, x + w - 6, 12):
             d.ellipse([rx, ry - 2, rx + 5, ry + 2], fill=(255, 255, 255))
     # swimmer, centre: head + cap, shoulders, two arms, wake
-    sx, sy = x + int(w * 0.46), y + int(h * 0.52)
-    for (fx, fy) in [(0.30, 0.52), (0.34, 0.46), (0.26, 0.58)]:
+    sx, sy = x + int(w * 0.46), y + int(h * 0.50)
+    for (fx, fy) in [(0.28, 0.50), (0.33, 0.44), (0.24, 0.56),
+                     (0.60, 0.42), (0.64, 0.58)]:
         wx, wy = x + int(w * fx), y + int(h * fy)
-        d.arc([wx - 8, wy - 5, wx + 8, wy + 5], 90, 270,
-              fill=(220, 240, 250), width=2)
-    d.line([sx - 8, sy + 6, sx - 22, sy + 12], fill=(240, 200, 170), width=5)
-    d.line([sx + 8, sy - 4, sx + 24, sy - 16], fill=(240, 200, 170), width=5)
-    d.ellipse([sx - 12, sy - 4, sx + 12, sy + 8], fill=(240, 200, 170))
-    d.ellipse([sx - 8, sy - 8, sx + 8, sy + 4], fill=(240, 200, 170))
-    d.ellipse([sx - 8, sy - 8, sx + 2, sy - 1], fill=(178, 40, 44))
-    for (fx, fy, r) in [(0.62, 0.40, 3), (0.68, 0.34, 2), (0.34, 0.64, 3),
-                        (0.28, 0.70, 2)]:
+        d.arc([wx - 10, wy - 6, wx + 10, wy + 6], 90, 270,
+              fill=(225, 242, 252), width=2)
+    d.line([sx - 12, sy + 8, sx - 32, sy + 16], fill=(240, 200, 170), width=7)
+    d.line([sx + 12, sy - 6, sx + 34, sy - 22], fill=(240, 200, 170), width=7)
+    d.ellipse([sx - 17, sy - 6, sx + 17, sy + 12], fill=(240, 200, 170))
+    d.ellipse([sx - 12, sy - 12, sx + 12, sy + 6], fill=(240, 200, 170))
+    d.ellipse([sx - 12, sy - 12, sx + 2, sy - 2], fill=(178, 40, 44))
+    for (fx, fy, r) in [(0.66, 0.38, 4), (0.72, 0.32, 3), (0.32, 0.64, 4),
+                        (0.26, 0.70, 3), (0.70, 0.62, 3)]:
         d.ellipse([x + int(w * fx) - r, y + int(h * fy) - r,
                    x + int(w * fx) + r, y + int(h * fy) + r],
-                  fill=(220, 240, 250))
+                  fill=(225, 242, 252))
     d.text((x + w - 6, y + h - 5), "54.37", font=sans_b(11),
            fill=(255, 255, 255), anchor="rb")
-
-
-def scene_wall(d, x, y, w, h):
-    """Great Wall: blue sky, green hills, red wall with watchtower."""
-    _sky(d, x, y, w, h, (160, 200, 232), (214, 230, 242))
-    d.ellipse([x + int(w * 0.82), y + 4, x + int(w * 0.92), y + 14],
-              fill=(250, 226, 150))
-    d.polygon([(x, y + h - 8), (x + int(w * 0.35), y + int(h * 0.55)),
-               (x + int(w * 0.70), y + h - 8)], fill=(110, 160, 100))
-    d.polygon([(x + int(w * 0.45), y + h - 8),
-               (x + int(w * 0.75), y + int(h * 0.62)),
-               (x + w - 1, y + h - 8)], fill=(88, 138, 84))
-    # wall snaking across the hills
-    wy = y + int(h * 0.66)
-    d.polygon([(x, wy + 4), (x + int(w * 0.30), wy - 2),
-               (x + int(w * 0.62), wy + 2), (x + w - 1, wy - 4),
-               (x + w - 1, wy + 4), (x + int(w * 0.62), wy + 10),
-               (x + int(w * 0.30), wy + 6), (x, wy + 12)],
-              fill=(178, 52, 44))
-    for fx in (0.08, 0.20, 0.32, 0.44, 0.56, 0.68, 0.80, 0.92):
-        cx = x + int(w * fx)
-        d.rectangle([cx - 3, wy - 8, cx + 3, wy + 2], fill=(178, 52, 44))
-    # watchtower
-    tx = x + int(w * 0.50)
-    d.rectangle([tx - 8, wy - 20, tx + 8, wy + 2], fill=(160, 44, 38))
-    d.rectangle([tx - 10, wy - 24, tx + 10, wy - 20], fill=(120, 30, 26))
-    d.rectangle([tx - 3, wy - 14, tx + 3, wy - 8], fill=(60, 30, 24))
 
 
 def scene_navy(d, x, y, w, h):
@@ -585,10 +614,10 @@ SCENES = {
     "chart_up": scene_chart_up,
     "dollar": scene_dollar,
     "court": scene_court,
+    "softbank": scene_softbank,
     "gavel": scene_gavel,
     "cricket": scene_cricket,
     "swim": scene_swim,
-    "wall": scene_wall,
     "navy": scene_navy,
     "cedar": scene_cedar,
 }
@@ -755,10 +784,10 @@ def draw_footer(d, y):
            "was announced on Friday 4 December 2026.",
            font=sans_b(10), fill=(178, 40, 44))
     d.text((MX, y + 13),
-           "Sources: Reuters \u00b7 myKhel \u00b7 IANS \u00b7 Jagran Josh "
-           "\u00b7 Chess.com \u00b7 India Today \u00b7 NDTV \u00b7 Hindustan "
-           "Times \u00b7 CareerIndia \u00b7 Malay Mail \u00b7 Morningstar. "
-           "Figures as reported; no story invented.",
+           "Sources: Reuters \u00b7 WSJ \u00b7 myKhel \u00b7 IANS \u00b7 "
+           "Jagran Josh \u00b7 Chess.com \u00b7 India Today \u00b7 NDTV "
+           "\u00b7 Hindustan Times \u00b7 CareerIndia \u00b7 Malay Mail "
+           "\u00b7 Morningstar. Figures as reported; no story invented.",
            font=sans(8), fill=MUTED)
     return y + 22
 
