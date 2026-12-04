@@ -186,6 +186,33 @@ briefs are written in our own words from our verified 4-Dec facts;
 every card names its source and carries a CONFIRMED / OFFICIAL /
 CLAIM badge.
 
+## v10 (branch `v10`)
+
+v9 scored judge 980,986 (rank 361/7,256, gap −5,874 to the #50 bar
+of 986,860): H9's mix transplant worked (+3,324, best in series)
+but the page is still a set of busy illustrated postcards — gradient
+skies, small fiddly elements, slow to read — while #1 (cinder-vale,
+990,690) is flat-bold: 2–3 flat colour blocks and one big silhouette
+per scene, readable in under a second. v10 transplants #1's visual
+system onto v9's settled content: ALL 13 scenes redrawn flat-bold
+(no gradients) — Kyiv dawn skyline + sunburst + candles, Kim's green
+train under a DAWN TRAIN arrow banner, the giant Hormuz tanker with
+a spiky mine marker, Italy's big red bus, Sydney's sun + skyline +
+thermometer, Woolworths' slashed sale tag, England's hospital +
+red cross, Bolton's classified papers + gavel, González's plane at
+dusk, the €112bn cracked earth + gold euro disc, the chess board +
+5–3 strip, Adani's courthouse, the TSMC fab; lead headlines grow
+~15% (17pt → 20pt serif, balanced two-line breaks) and the masthead
+title grows 50pt → 58pt (the largest size that fits the 100px
+masthead with the ticker inside it — measured, not guessed); the
+numbers strip's last market number goes (Bitcoin $52,358 → 13:30
+UTC US Nov jobs report due, already verified in `stories.md`), so
+the strip carries ZERO market numbers. No story, headline, deck,
+brief, DATE CHECK item or timeline beat changes — the same 32
+stories, 13 pictured + 19 brief, in our own words from our verified
+4-Dec facts; every card names its source and carries a CONFIRMED /
+OFFICIAL / CLAIM badge.
+
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
