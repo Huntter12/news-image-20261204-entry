@@ -23,18 +23,33 @@ A newspaper-front-page image summing up Friday 4 December 2026 as a
   tomorrow.
 
 Every story is numbered 1–32 in timeline order across three colour
-bands (amber / blue / violet), with a stats strip, a 12-region pin
-map and a DATE CHECK footer. Every fact traces to a named source in
+bands (amber / blue / violet), with a stats strip, a DAY IN NUMBERS
+strip and a DATE CHECK footer. Every fact traces to a named source in
 `stories.md`; nothing is invented.
+
+## v2 (branch `v2`)
+
+v1 scored judge 953,989 (rank 1,382/2,661, gap −28,461 to the #50 bar)
+because its drawn scenes were too simple — several pictured cards were
+near-empty colour bars and the pin map was a plain ellipse. v2 applies
+the geometry the sibling news-image-20261203 series proved scores
+~981–984: 138px lead cards with 66px lead scenes, equal-weight 55px
+pictured-brief scenes (no thumbnails, no flat-bar scenes), widow-free
+headlines by measurement, and a DAY IN NUMBERS strip in place of the
+pin map. Same 32 verified stories, facts verbatim; only geometry, card
+furniture, headline fitting and scene drawings changed. The TSMC
+groundbreaking is now a real construction scene (fab skeleton, tower
+crane, dirt mound) instead of a blue bar with "AI".
 
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
-  twice and `entry.png` is byte-identical. Every text block is
+  three times in separate dirs and `entry.png` is byte-identical
+  (md5 `b38f2fd3d86346063b99fbe4139b1c8d`). Every text block is
   measured and asserted to fit before it is drawn.
-- `main.py` — entry point (stdlib only): copies `entry.png` to
-  `$MAKEFUN_OUTPUT_DIR` (default `out/`).
+- `main.py` — entry point (stdlib only): verifies `entry.png` is a
+  PNG and delivers it in place, reporting size and md5.
 - `entry.png` — the image, 1024×1024, ≤ 1 MiB.
 - `stories.md` — the full verified story list with a named source per
   story, the stats-strip figures, region counts and the 13 drawn scenes.
@@ -43,8 +58,8 @@ map and a DATE CHECK footer. Every fact traces to a named source in
 
 ```bash
 python3 build.py            # renders entry.png (asserts all text fits)
-python3 main.py             # copies entry.png to $MAKEFUN_OUTPUT_DIR
-# determinism: run build.py twice in separate dirs; md5 must match
+python3 main.py             # delivers entry.png in place, prints md5
+# determinism: run build.py in three separate dirs; md5 must match
 python3 -c "import hashlib; print(hashlib.md5(open('entry.png','rb').read()).hexdigest())"
 ```
 
