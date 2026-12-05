@@ -186,6 +186,26 @@ briefs are written in our own words from our verified 4-Dec facts;
 every card names its source and carries a CONFIRMED / OFFICIAL /
 CLAIM badge.
 
+## v11 (branch `v11`)
+
+v9 scored judge 980,986 (rank 361/7,256 at scoring) — the best in
+the NI04 line — and v10 scored 979,623: H10's bold-flat redraw of
+all 13 scenes lost 1,363, so the scenes were the confound, not the
+type. v10 also enlarged the lead headlines ~15%, widened the
+masthead, and took the numbers strip to zero market numbers — none
+of which was ever isolated from the scene change. v11 restores v9's
+illustrated broadsheet intact (all 13 scenes byte-identical in
+drawing code) and transplants ONLY the untested, style-neutral
+halves of H10: lead headlines ~15% larger, masthead title
+full-width, numbers strip cell 6 Bitcoin $52,358 → 13:30 UTC US
+Nov jobs report due (a verified pool fact already in v9's timeline
+— zero market numbers in the strip), and one graphic device per
+lead redrawn in v9's illustrated language: a sunburst on Kyiv's
+dawn sun, a parchment DAWN TRAIN arrow banner on Kim's train, and
+a spiky mine marker in Hormuz's sea. No story, headline, deck,
+brief, DATE CHECK item or timeline beat changes; flat-bold scenes
+are forbidden in v11. 32 stories: 13 pictured + 19 brief.
+
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in

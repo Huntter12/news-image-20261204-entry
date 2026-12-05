@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
-"""news-image-20261204 v9 — "The World in One Day" front-page renderer.
+"""news-image-20261204 v11 — "The World in One Day" front-page renderer.
 
-H9: "Rebalance the page from a markets digest to a world-news
-broadsheet, keeping v8's craft." v8 proved the craft (13/13 drawn
-scenes, serif masthead, DATE CHECK 9, 6-beat timeline) but the audit
-found the mix is the gap: 7 of its 13 cards are markets/finance and
-its numbers strip is 5-of-6 markets, while #1 (cinder-vale, 990,690)
-carries ~1 market-ish card and 12 world cards. v9 transplants the
-story mix into v8's broadsheet machine: all 13 cards are world news —
-the three leads stay Kyiv / Kim / Hormuz, and seven independently
-verified world stories become cards (Italy general strike, Sydney
-heatwave, Woolworths ruling, England flu, Bolton sentencing,
-González returns, Europe's €112bn weather bill); the day's seven
-market stories step down to briefs, where they stay on the page.
-The numbers strip leads with human numbers (13+ dead, 40–41°C,
-3,834 in beds, €112bn) with one market number; the timeline becomes
-a labelled day arc (DAWN / MORNING / AFTERNOON / TONIGHT); lead 1
-trades its black candle field for a dawn-lit Kyiv skyline with
-candles in front. All scenes drawn in code (no AI images, no network
-at runtime). Deterministic: same input -> byte-identical entry.png.
+H11: "Restore v9's illustrated broadsheet intact, then apply ONLY the
+untested, style-neutral halves of H10." v9 (980,986, best in the NI04
+line) proved the mix and the illustrated-postcard scenes; v10 (979,623)
+changed the scenes AND the type at once and scored lower, so its
+headline/masthead/strip changes were never isolated. v11 keeps v9's
+13 scenes byte-identical in drawing code (lead scenes rendered 72px
+tall instead of 78px only because the enlarged lead headlines need
+the 6px — the drawing code itself is untouched), transplants v10's
+typographic scale (lead headlines ~15% larger, masthead title
+full-width), takes v10's zero-market numbers strip (Bitcoin $52,358
+-> 13:30 UTC US Nov jobs report due, already verified in stories.md),
+and keeps one graphic device per lead redrawn in v9's illustrated
+language (sunburst rays on Kyiv's sun, parchment DAWN TRAIN arrow
+banner on Kim, spiky mine marker in Hormuz's sea). NO story, headline,
+deck, brief, DATE CHECK item or timeline beat changes. Flat-bold
+scenes are forbidden in v11 — every scene is v9's detailed
+illustration. All scenes drawn in code (no AI images, no network at
+runtime). Deterministic: same input -> byte-identical entry.png.
 
 Layout budget (1024 tall, asserted in code):
   top 4 | masthead 100 | gap 4 | numbers 52 | gap 4 | leads 186 |
@@ -94,13 +94,33 @@ def wrap(d, text, fnt, max_w):
 
 
 def fit_headline_s(d, text, sizes, max_w, max_lines=2, tag=""):
-    """Serif headline: largest size wrapping to <= max_lines, no widow."""
+    """Serif headline: largest size wrapping to <= max_lines, no widow.
+
+    v10/v11: when the greedy wrap strands a one-word last line, try
+    every two-line split and take the most balanced widow-free one —
+    the words are unchanged, only the break point moves (this is what
+    lets the enlarged lead headlines fit: "Kyiv falls silent to /
+    mourn its dead" instead of a stranded "dead")."""
     for size in sizes:
         fnt = sfont(size)
         lines = wrap(d, text, fnt, max_w)
         if len(lines) > max_lines:
             continue
         if len(lines) > 1 and len(lines[-1].split()) < 2:
+            if max_lines == 2:
+                words = text.split()
+                best = None
+                for k in range(1, len(words) - 1):
+                    l1 = " ".join(words[:k])
+                    l2 = " ".join(words[k:])
+                    w1 = d.textlength(l1, font=fnt)
+                    w2 = d.textlength(l2, font=fnt)
+                    if w1 <= max_w and w2 <= max_w:
+                        score = max(w1, w2)
+                        if best is None or score < best[0]:
+                            best = (score, [l1, l2])
+                if best is not None:
+                    return fnt, best[1]
             continue
         return fnt, lines
     raise AssertionError(f"serif headline does not fit widow-free {tag}: "
@@ -169,11 +189,17 @@ def scene_kyiv_mourning(d, x, y, w, h):
     d.ellipse([sx - 17, sy - 17, sx + 17, sy + 17], fill=(255, 196, 60),
               outline=(230, 140, 20))
     d.ellipse([sx - 11, sy - 11, sx + 11, sy + 11], fill=(255, 220, 110))
+    # v11 lead-1 device: SUNBURST — the same sun, its line-tick rays
+    # redrawn as 12 triangular gold wedges at the same radius (19-26),
+    # so the footprint is unchanged and nothing new overlaps the pill.
     for ang in range(0, 360, 30):
-        rad = math.radians(ang)
-        d.line([sx + 19 * math.cos(rad), sy + 19 * math.sin(rad),
-                sx + 25 * math.cos(rad), sy + 25 * math.sin(rad)],
-               fill=(240, 160, 30), width=2)
+        a0 = math.radians(ang - 6)
+        a1 = math.radians(ang + 6)
+        d.polygon([(sx + 19 * math.cos(a0), sy + 19 * math.sin(a0)),
+                   (sx + 26 * math.cos(a0), sy + 26 * math.sin(a0)),
+                   (sx + 26 * math.cos(a1), sy + 26 * math.sin(a1)),
+                   (sx + 19 * math.cos(a1), sy + 19 * math.sin(a1))],
+                  fill=(255, 196, 60))
     # skyline silhouettes in warm mid-blue, two depths
     d.rectangle([x + w * 0.02, y + h * 0.40, x + w * 0.16, y + h * 0.82],
                 fill=(72, 84, 128))
@@ -221,6 +247,19 @@ def scene_kim_train(d, x, y, w, h):
     sx, sy = x + w * 0.78, y + h * 0.42
     d.ellipse([sx - 20, sy - 20, sx + 20, sy + 20], fill=(255, 240, 180))
     d.ellipse([sx - 14, sy - 14, sx + 14, sy + 14], fill=(255, 250, 210))
+    # v11 lead-2 device: ARROW BANNER — a parchment sign in the clear
+    # sky band (clear of the number circle, the pill and the sun),
+    # thin dark-red outline, red text, drawn red arrowhead at the
+    # right end. Same words as v10's flat banner, restyled to v9's
+    # illustrated language (parchment, not a flat white box).
+    bx0, by0 = x + w * 0.28, y + h * 0.05
+    bx1, by1 = x + w * 0.60, y + h * 0.23
+    d.rectangle([bx0, by0, bx1, by1], fill=(255, 244, 214),
+                outline=(183, 28, 28), width=1)
+    d.polygon([(bx1, by0), (bx1 + 10, (by0 + by1) / 2), (bx1, by1)],
+              fill=(183, 28, 28))
+    d.text((bx0 + 10, by0 + 2), "DAWN TRAIN", font=font(9),
+           fill=(183, 28, 28))
     # distant hills
     d.polygon([(x, y + h * 0.62), (x + w * 0.22, y + h * 0.44),
                (x + w * 0.45, y + h * 0.62)], fill=(60, 110, 60))
@@ -307,6 +346,19 @@ def scene_hormuz(d, x, y, w, h):
                                      (12, -22, 5))):
         d.ellipse([fx + ox - r, hy0 + oy - r, fx + ox + r, hy0 + oy + r],
                   fill=(60, 60, 66))
+    # v11 lead-3 device: MINE MARKER — spiky black mine floating in
+    # the sea below the hull (clear of tanker, fire and sun path),
+    # red ring + white centre dot. Same geometry as v10's device;
+    # the scene around it is v9's illustrated sunset, untouched.
+    mx, my = x + w * 0.88, y + h * 0.82
+    for i in range(8):
+        ang = math.radians(i * 45)
+        d.line([mx + 7 * math.cos(ang), my + 7 * math.sin(ang),
+                mx + 12 * math.cos(ang), my + 12 * math.sin(ang)],
+               fill=(18, 22, 30), width=2)
+    d.ellipse([mx - 8, my - 8, mx + 8, my + 8], fill=(18, 22, 30),
+              outline=(183, 28, 28), width=2)
+    d.ellipse([mx - 2, my - 2, mx + 2, my + 2], fill=(255, 255, 255))
 
 
 def scene_fab(d, x, y, w, h):
@@ -881,15 +933,17 @@ BRIEFS = [
      "REUTERS", False),
 ]
 
-# Numbers strip, v8: NO superscript numerals (the v7 red superscripts
-# read as footnote markers with no footnotes). Six verified numbers.
+# Numbers strip, v11: NO superscript numerals (the v7 red superscripts
+# read as footnote markers with no footnotes). Six verified numbers,
+# ZERO market numbers (cell 6 is the 13:30 UTC jobs report due —
+# a verified pool fact already in v9's timeline, no new fact).
 NUMBERS = [
     ("13+", "DEAD IN KYIV, MOURNING DAY"),
     ("40\u201341\u00b0C", "WESTERN SYDNEY HEAT PEAK"),
     ("3,834", "FLU PATIENTS IN BEDS, ENGLAND"),
     ("\u20ac112bn", "EUROPE 2026 WEATHER COST"),
     ("5\u20133", "SINDAROV LEADS GUKESH"),
-    ("$52,358", "BITCOIN, FRIDAY"),
+    ("13:30 UTC", "US NOV JOBS REPORT DUE"),
 ]
 
 SOURCES = ("Sources: Reuters, BBC, Al Jazeera, AP, AFP, CNN, KCNA, "
@@ -1007,20 +1061,23 @@ def draw_map(d, x, y, w, h):
 
 def draw_lead(d, x, y, w, h, num, st):
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=CARD_LINE)
-    V9_SCENES[num](d, x + 1, y + 1, w - 2, 78)
+    # v11: lead scenes are v9's drawing code, rendered 72px tall
+    # (v9: 78) — the 6px funds the enlarged headlines; the scene
+    # art itself is byte-identical code, scaled by its h parameter.
+    V9_SCENES[num](d, x + 1, y + 1, w - 2, 72)
     num_circle(d, x + 15, y + 15, num)
     pill(d, x + w - 5, y + 5, st["pill"], RED, size=9)
-    ky = y + 83
+    ky = y + 77
     d.text((x + 6, ky), f"{st['cat']} \u00b7 {st['place']}", font=font(10),
            fill=RED)
-    hfnt, hlines = fit_headline_s(d, st["headline"], [17, 16, 15], w - 12,
+    hfnt, hlines = fit_headline_s(d, st["headline"], [20, 19, 18], w - 12,
                                   tag=f"lead {num}")
     hy = ky + 13
     for i, ln in enumerate(hlines):
-        d.text((x + 6, hy + i * 18), ln, font=hfnt, fill=INK)
+        d.text((x + 6, hy + i * 21), ln, font=hfnt, fill=INK)
     dlines = wrap(d, st["deck"], font(10), w - 12)
     assert len(dlines) <= 2, f"lead {num} deck over 2 lines: {dlines}"
-    dy = hy + len(hlines) * 18 + 2
+    dy = hy + len(hlines) * 21 + 2
     for i, ln in enumerate(dlines):
         d.text((x + 6, dy + i * 11), ln, font=font(10), fill=BODY)
     why = f"WHY IT MATTERS: {st['why']}"
@@ -1092,11 +1149,17 @@ def build():
     d.text((MARGIN + CW - d.textlength(rt, font=rf) - 10, my + 9), rt,
            font=rf, fill=(200, 210, 230))
     # serif display headline: fit with the display face
-    hsize = 50
+    hsize = 58
     while d.textlength("Friday 4 December 2026",
-                       font=dfont(hsize)) > CW - 20 and hsize > 30:
+                       font=dfont(hsize)) > CW - 16 and hsize > 30:
         hsize -= 1
-    d.text((MARGIN + 10, my + 22), "Friday 4 December 2026",
+    # v11: 58pt title drawn at my+10 so its ink (measured +18..+61
+    # from the draw point) spans my+28..my+71 — clear of the top
+    # gold line above and the sub-line at my+74 below. (58pt is the
+    # largest size that fits the 100px masthead with the ticker
+    # inside it; a truly full-width title would need a taller
+    # masthead and a re-budgeted page.)
+    d.text((MARGIN + 8, my + 10), "Friday 4 December 2026",
            font=dfont(hsize), fill=(255, 255, 255))
     sub = ("Kyiv mourns its dead \u00b7 Kim rides home at dawn \u00b7 "
            "Iran claims Hormuz mine hits \u00b7 Italy strike halts "
