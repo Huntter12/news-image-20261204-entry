@@ -206,12 +206,32 @@ a spiky mine marker in Hormuz's sea. No story, headline, deck,
 brief, DATE CHECK item or timeline beat changes; flat-bold scenes
 are forbidden in v11. 32 stories: 13 pictured + 19 brief.
 
+## v12 (branch `v12`)
+
+v11 scored judge 966,351 — H11 refuted (−14,635 vs v9): restoring v9
+plus a type/strip transplant did not reproduce v9's score, and pure
+refinements have failed across this series. v12 is therefore a
+system-level change, a lead-hierarchy rebuild on v9's proven pool:
+the 3 leads (Kyiv / Kim / Hormuz) become genuinely big — 124px
+illustrated scenes (v11: 72px), 22pt headlines — while the 10
+mid-cards shrink (48px scenes) and each gains a WHY IT MATTERS line,
+which only leads had before; badges stay on all 13 cards; the
+day-arc becomes a taller dedicated UTC timeline band (same 6 v9
+beats); the numbers strip is reordered human-first (13+ Kyiv dead,
+3,834 flu patients). No story, headline, deck, brief, DATE CHECK
+item or timeline beat changes; no scene is redrawn — flat-bold
+scenes remain forbidden. One flagged limit: the brief's
+parenthetical lead trio named "India rate hike", but stories.md
+carries only "RBI decision due" with no outcome, so promoting India
+would have meant inventing the 6.00% outcome — the verified
+Kyiv/Kim/Hormuz trio stays. 32 stories: 13 pictured + 19 brief.
+
 ## Files
 
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
   three times in separate dirs and `entry.png` is byte-identical
-  (md5 `9f0e99114b49ae71e15c37a90ea6ff29`). Every text block is
+  (md5 `566fd6136f9b968580b3be93c38368e0`). Every text block is
   measured and asserted to fit before it is drawn.
 - `main.py` — entry point (stdlib only): verifies `entry.png` is a
   PNG and delivers it to MAKEFUN_OUTPUT_DIR (mode 0644), reporting size and md5.

@@ -1,30 +1,31 @@
 #!/usr/bin/env python3
-"""news-image-20261204 v11 — "The World in One Day" front-page renderer.
+"""news-image-20261204 v12 — "The World in One Day" front-page renderer.
 
-H11: "Restore v9's illustrated broadsheet intact, then apply ONLY the
-untested, style-neutral halves of H10." v9 (980,986, best in the NI04
-line) proved the mix and the illustrated-postcard scenes; v10 (979,623)
-changed the scenes AND the type at once and scored lower, so its
-headline/masthead/strip changes were never isolated. v11 keeps v9's
-13 scenes byte-identical in drawing code (lead scenes rendered 72px
-tall instead of 78px only because the enlarged lead headlines need
-the 6px — the drawing code itself is untouched), transplants v10's
-typographic scale (lead headlines ~15% larger, masthead title
-full-width), takes v10's zero-market numbers strip (Bitcoin $52,358
--> 13:30 UTC US Nov jobs report due, already verified in stories.md),
-and keeps one graphic device per lead redrawn in v9's illustrated
-language (sunburst rays on Kyiv's sun, parchment DAWN TRAIN arrow
-banner on Kim, spiky mine marker in Hormuz's sea). NO story, headline,
-deck, brief, DATE CHECK item or timeline beat changes. Flat-bold
-scenes are forbidden in v11 — every scene is v9's detailed
-illustration. All scenes drawn in code (no AI images, no network at
-runtime). Deterministic: same input -> byte-identical entry.png.
+H12: "Lead-hierarchy rebuild on v9's proven pool." v9 (980,986) proved
+the pool and the illustrated-postcard scenes; v10 (979,623) and v11
+(966,351) proved that polishing type and strip on a flat grid cannot
+close the gap to the #50 bar (987,267). v12 re-cuts the same proven
+page the way #1 (bjh33396fan-hash, 991,165) and #50 (winzuraa,
+987,267) do: the 3 existing leads (Kyiv / Kim / Hormuz — the prompt's
+parenthetical "India rate hike" is NOT a verified card: stories.md
+has only "RBI decision due", no outcome, so no India numbers are
+invented; see run log §2b) become genuinely BIG — scenes 128px tall
+(v11: 72), headlines a size up — while the 10 mid-cards shrink
+(scenes 48px) and each gains a WHY IT MATTERS line, which only
+leads had before. Badges stay on all 13 cards. The day-arc becomes
+a taller dedicated UTC timeline band (same 6 v9 beats). The numbers
+strip is reordered human-first (13+ Kyiv, 3,834 flu). No story,
+headline, deck, brief, DATE CHECK item or timeline beat changes;
+no scene is redrawn — flat-bold scenes remain forbidden, every
+scene is v9's detailed illustration. All scenes drawn in code
+(no AI images, no network at runtime). Deterministic: same input
+-> byte-identical entry.png.
 
 Layout budget (1024 tall, asserted in code):
-  top 4 | masthead 100 | gap 4 | numbers 52 | gap 4 | leads 186 |
-  gap 4 | timeline 26 | gap 4 | medium row 1 160 | gap 4 |
-  medium row 2 160 | gap 4 | map+briefs 222 | gap 4 |
-  date check 38 | gap 4 | footer 40 | bottom 4 -> 1024 exactly.
+  top 4 | masthead 96 | gap 3 | numbers 48 | gap 3 | leads 256 |
+  gap 3 | timeline 32 | gap 3 | medium row 1 146 | gap 3 |
+  medium row 2 146 | gap 3 | map+briefs 196 | gap 3 |
+  date check 36 | gap 3 | footer 36 | bottom 4 -> 1024 exactly.
 """
 
 import hashlib
@@ -501,7 +502,10 @@ def scene_italy_strike(d, x, y, w, h):
     # red city bus in the foreground, side view
     bx0, by0 = x + w * 0.10, y + h * 0.62
     bx1, by1 = x + w * 0.90, y + h * 0.90
-    d.rounded_rectangle([bx0, by0, bx1, by1], radius=6, fill=(183, 28, 28))
+    # v12: int coords — PIL rounded_rectangle rejects float coords
+    # when the box is short (mid scenes are 48px tall now).
+    d.rounded_rectangle([int(bx0), int(by0), int(bx1), int(by1)], radius=6,
+                        fill=(183, 28, 28))
     d.rectangle([bx0 + 6, by0 + 5, bx1 - 6, by0 + 14], fill=(240, 240, 240))
     for i in range(4):
         wx = bx0 + 12 + i * 34
@@ -578,8 +582,9 @@ def scene_woolworths(d, x, y, w, h):
     # storefront: green fascia, cream walls, glass doors
     d.rectangle([x + w * 0.06, y + h * 0.18, x + w * 0.94, y + h * 0.34],
                 fill=(27, 122, 46))
-    d.text((x + w * 0.16, y + h * 0.22), "SUPERMARKET", font=font(9),
-           fill=(255, 255, 255))
+    # v12: 7pt at h=48 (9pt needs a taller fascia than 0.16h here)
+    d.text((x + w * 0.16, y + h * 0.20), "SUPERMARKET",
+           font=font(9 if h >= 60 else 7), fill=(255, 255, 255))
     d.rectangle([x + w * 0.06, y + h * 0.34, x + w * 0.94, y + h * 0.88],
                 fill=(250, 248, 240), outline=(180, 170, 150))
     # glass doors and windows
@@ -625,8 +630,9 @@ def scene_flu_hospital(d, x, y, w, h):
                 fill=(250, 250, 250), outline=(140, 150, 160))
     d.rectangle([x + w * 0.10, y + h * 0.22, x + w * 0.90, y + h * 0.34],
                 fill=(21, 101, 192))
-    d.text((x + w * 0.16, y + h * 0.24), "HOSPITAL", font=font(9),
-           fill=(255, 255, 255))
+    # v12: 7pt at h=48, so the word sits inside the blue header.
+    d.text((x + w * 0.16, y + h * 0.22), "HOSPITAL",
+           font=font(9 if h >= 60 else 7), fill=(255, 255, 255))
     # red cross emblem on the wall, below the pill (the first
     # render hid it behind the pill)
     cx, cy = x + w * 0.82, y + h * 0.45
@@ -835,54 +841,64 @@ MEDIUM = {
             pill="24-HR STRIKE",
             headline="General strike halts rail, transit & schools",
             deck="Unions halt trains, flights and classes for 24 hours.",
+            why="No trains, flights or school.",
             source="Sky TG24 \u00b7 Il Fatto"),
     5: dict(cat="AUSTRALIA", place="WEATHER", badge="OFFICIAL",
             pill="40\u201341\u00b0C",
             headline="Extreme heatwave bakes western Sydney past 40\u00b0C",
             deck="BoM warns of extreme heat; fire bans across Sydney.",
+            why="Heat and fire bans citywide.",
             source="Reuters \u00b7 Malay Mail"),
     6: dict(cat="AUSTRALIA", place="COURTS", badge="OFFICIAL",
             pill="COURT RULES",
             headline="Court rules Woolworths ran illusory discounts",
             deck="12 \u201cPrices Dropped\u201d tickets misled shoppers, "
                  "the court finds.",
+            why="'Sale' prices were never real.",
             source="Reuters \u00b7 CHOICE"),
     7: dict(cat="UNITED KINGDOM", place="HEALTH", badge="OFFICIAL",
             pill="3,834 IN BEDS",
             headline="England flu hits record early-Dec admissions",
             deck="Average of 3,834 flu patients in beds a day last week.",
+            why="Worst early winter on record.",
             source="NHS England \u00b7 The Times"),
     8: dict(cat="UNITED STATES", place="JUSTICE", badge="OFFICIAL",
             pill="SENTENCING",
             headline="Ex-NSA chief John Bolton faces sentencing today",
             deck="Prosecutors seek five years over classified diary notes.",
+            why="A top aide faces prison.",
             source="Reuters \u00b7 CNN"),
     9: dict(cat="VENEZUELA", place="AMERICAS", badge="CONFIRMED",
             pill="EXILE ENDS",
             headline="Opposition leader Gonz\u00e1lez returns from exile",
             deck="2024 vote winner lands outside Caracas after 27 months away.",
+            why="The 2024 winner comes home.",
             source="AP \u00b7 AFP"),
     10: dict(cat="EUROPE", place="CLIMATE", badge="OFFICIAL",
              pill="\u20ac112BN HIT",
              headline="Extreme weather to cost Europe \u20ac112bn in 2026",
             deck="Summer\u2019s bill at \u20ac112bn, rising to \u20ac304bn by "
                  "2030, study says.",
+            why="\u20ac304bn by 2030 \u2014 and rising.",
              source="Le Monde \u00b7 WSJ"),
     11: dict(cat="CHESS", place="GENEVA", badge="CONFIRMED", pill="5\u20133",
             headline="Gukesh draws Game 8 as Sindarov keeps lead",
             deck="41-move draw in Geneva; Sindarov leads 5\u20133 with six "
                  "games left.",
+            why="Six games left for the title.",
             source="myKhel \u00b7 Chess.com"),
     12: dict(cat="INDIA", place="COURTS", badge="CONFIRMED",
              pill="TOP COURT",
              headline="Top court backs Adani's Mumbai slum rebuild bid",
              deck="Judges reject a challenge to Adani's bid to redevelop "
                   "a Mumbai slum.",
+            why="A slum rebuild moves ahead.",
              source="Reuters"),
     13: dict(cat="USA", place="CHIPS", badge="OFFICIAL",
              pill="TSMC \u00b7 ARIZONA",
              headline="Trump's chips tour: TSMC, then Reagan Forum",
              deck="TSMC groundbreaking, then the Reagan Forum.",
+            why="Chips meet national defence.",
              source="Reuters diary"),
 }
 
@@ -939,8 +955,8 @@ BRIEFS = [
 # a verified pool fact already in v9's timeline, no new fact).
 NUMBERS = [
     ("13+", "DEAD IN KYIV, MOURNING DAY"),
-    ("40\u201341\u00b0C", "WESTERN SYDNEY HEAT PEAK"),
     ("3,834", "FLU PATIENTS IN BEDS, ENGLAND"),
+    ("40\u201341\u00b0C", "WESTERN SYDNEY HEAT PEAK"),
     ("\u20ac112bn", "EUROPE 2026 WEATHER COST"),
     ("5\u20133", "SINDAROV LEADS GUKESH"),
     ("13:30 UTC", "US NOV JOBS REPORT DUE"),
@@ -1019,12 +1035,12 @@ CONTINENTS = [
 # drawn with a leader line back to it.
 PINS = {
     1: (0.583, 0.241, None), 2: (0.845, 0.29, (0.02, -0.12)),
-    3: (0.66, 0.42, None), 4: (0.52, 0.27, None),
+    3: (0.66, 0.42, None), 4: (0.52, 0.27, (-0.035, 0.055)),
     5: (0.93, 0.67, None), 6: (0.88, 0.71, None),
     7: (0.495, 0.235, (-0.035, -0.09)),
     8: (0.22, 0.28, None), 9: (0.27, 0.48, None),
     10: (0.56, 0.20, (0.05, -0.07)),
-    11: (0.505, 0.225, (0.045, -0.02)),
+    11: (0.505, 0.225, (0.06, -0.05)),
     12: (0.74, 0.46, None), 13: (0.095, 0.30, None),
 }
 
@@ -1061,30 +1077,30 @@ def draw_map(d, x, y, w, h):
 
 def draw_lead(d, x, y, w, h, num, st):
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=CARD_LINE)
-    # v11: lead scenes are v9's drawing code, rendered 72px tall
-    # (v9: 78) — the 6px funds the enlarged headlines; the scene
-    # art itself is byte-identical code, scaled by its h parameter.
-    V9_SCENES[num](d, x + 1, y + 1, w - 2, 72)
+    # v12: lead scenes are v9's drawing code, rendered 128px tall
+    # (v11: 72) — the scene art itself is byte-identical code,
+    # scaled by its h parameter. The bigger scene is the H12 point.
+    V9_SCENES[num](d, x + 1, y + 1, w - 2, 124)
     num_circle(d, x + 15, y + 15, num)
     pill(d, x + w - 5, y + 5, st["pill"], RED, size=9)
-    ky = y + 77
-    d.text((x + 6, ky), f"{st['cat']} \u00b7 {st['place']}", font=font(10),
+    ky = y + 129
+    d.text((x + 6, ky), f"{st['cat']} \u00b7 {st['place']}", font=font(11),
            fill=RED)
-    hfnt, hlines = fit_headline_s(d, st["headline"], [20, 19, 18], w - 12,
+    hfnt, hlines = fit_headline_s(d, st["headline"], [22, 21, 20], w - 12,
                                   tag=f"lead {num}")
-    hy = ky + 13
+    hy = ky + 14
     for i, ln in enumerate(hlines):
-        d.text((x + 6, hy + i * 21), ln, font=hfnt, fill=INK)
+        d.text((x + 6, hy + i * 22), ln, font=hfnt, fill=INK)
     dlines = wrap(d, st["deck"], font(10), w - 12)
     assert len(dlines) <= 2, f"lead {num} deck over 2 lines: {dlines}"
-    dy = hy + len(hlines) * 21 + 2
+    dy = hy + len(hlines) * 22 + 2
     for i, ln in enumerate(dlines):
-        d.text((x + 6, dy + i * 11), ln, font=font(10), fill=BODY)
+        d.text((x + 6, dy + i * 12), ln, font=font(10), fill=BODY)
     why = f"WHY IT MATTERS: {st['why']}"
-    wf = fit_oneline(d, why, [9, 8, 7], w - 12, tag=f"lead why {num}")
-    wy = dy + len(dlines) * 11 + 2
+    wf = fit_oneline(d, why, [10, 9, 8, 7], w - 12, tag=f"lead why {num}")
+    wy = dy + len(dlines) * 12 + 3
     d.text((x + 6, wy), why, font=wf, fill=(90, 30, 30))
-    assert wy + 11 <= y + h - 16, f"lead {num} WHY line overflows card"
+    assert wy + 12 <= y + h - 16, f"lead {num} WHY line overflows card"
     d.text((x + 6, y + h - 13), st["source"], font=font(8), fill=MUTED)
     pill(d, x + w - 6, y + h - 16, st["badge"], badge_fill(st["badge"]),
          size=8)
@@ -1092,24 +1108,30 @@ def draw_lead(d, x, y, w, h, num, st):
 
 def draw_medium(d, x, y, w, h, num, st):
     d.rectangle([x, y, x + w, y + h], fill=CARD, outline=CARD_LINE)
-    V9_SCENES[num](d, x + 1, y + 1, w - 2, 62)
+    # v12: mid scenes are v9's drawing code, rendered 48px tall
+    # (v11: 62) — smaller by design; the freed space funds the
+    # WHY IT MATTERS line every mid-card now carries.
+    V9_SCENES[num](d, x + 1, y + 1, w - 2, 48)
     num_circle(d, x + 14, y + 14, num, r=10)
     pill(d, x + w - 5, y + 5, st["pill"], RED, size=8)
-    ky = y + 68
+    ky = y + 53
     d.text((x + 6, ky), f"{st['cat']} \u00b7 {st['place']}", font=font(9),
            fill=RED)
     hfnt, hlines = fit_headline_s(d, st["headline"], [14, 13, 12], w - 12,
                                   tag=f"medium {num}")
     hy = ky + 13
     for i, ln in enumerate(hlines):
-        d.text((x + 6, hy + i * 16), ln, font=hfnt, fill=INK)
+        d.text((x + 6, hy + i * 15), ln, font=hfnt, fill=INK)
     dlines = wrap(d, st["deck"], font(9), w - 12)
     assert len(dlines) <= 2, f"medium {num} deck over 2 lines: {dlines}"
-    dy = hy + len(hlines) * 16 + 2
+    dy = hy + len(hlines) * 15 + 2
     for i, ln in enumerate(dlines):
-        d.text((x + 6, dy + i * 11), ln, font=font(9), fill=BODY)
-    assert dy + len(dlines) * 11 <= y + h - 16, \
-        f"medium {num} deck overflows card"
+        d.text((x + 6, dy + i * 10), ln, font=font(9), fill=BODY)
+    why = f"WHY IT MATTERS: {st['why']}"
+    wf = fit_oneline(d, why, [8, 7, 6], w - 12, tag=f"medium why {num}")
+    wy = dy + len(dlines) * 10 + 2
+    d.text((x + 6, wy), why, font=wf, fill=(90, 30, 30))
+    assert wy + 10 <= y + h - 16, f"medium {num} WHY line overflows card"
     d.text((x + 6, y + h - 13), st["source"], font=font(8), fill=MUTED)
     pill(d, x + w - 6, y + h - 16, st["badge"], badge_fill(st["badge"]),
          size=8)
@@ -1128,10 +1150,10 @@ def col_xs(total, ncols, gap=6, x0=MARGIN):
 
 
 # ---------------------------------------------------------------- build
-# Layout budget (1024 tall, asserted): top 4 | masthead 100 | gap 4 |
-# numbers 52 | gap 4 | leads 186 | gap 4 | timeline 26 | gap 4 |
-# medium row 1 160 | gap 4 | medium row 2 160 | gap 4 |
-# map+briefs 222 | gap 4 | date check 38 | gap 4 | footer 40 |
+# Layout budget (1024 tall, asserted): top 4 | masthead 96 | gap 3 |
+# numbers 48 | gap 3 | leads 256 | gap 3 | timeline 32 | gap 3 |
+# medium row 1 146 | gap 3 | medium row 2 146 | gap 3 |
+# map+briefs 196 | gap 3 | date check 36 | gap 3 | footer 36 |
 # bottom 4 -> 1024 exactly.
 
 def build():
@@ -1139,7 +1161,7 @@ def build():
     d = ImageDraw.Draw(img)
 
     # --- masthead (v8: title in Noto Serif Display Black)
-    my, mh = 4, 100
+    my, mh = 4, 96
     d.rectangle([MARGIN, my, MARGIN + CW, my + mh], fill=NAVY_BAR)
     d.text((MARGIN + 10, my + 8), "THE WORLD IN ONE DAY",
            font=font(11), fill=GOLD)
@@ -1165,46 +1187,46 @@ def build():
            "Iran claims Hormuz mine hits \u00b7 Italy strike halts "
            "trains")
     sf = fit_oneline(d, sub, [13, 12, 11], CW - 20, tag="masthead sub-line")
-    d.text((MARGIN + 10, my + 74), sub, font=sf, fill=(220, 228, 240))
+    d.text((MARGIN + 10, my + 72), sub, font=sf, fill=(220, 228, 240))
     d.rectangle([MARGIN, my + mh - 3, MARGIN + CW, my + mh], fill=RED)
-    y = my + mh + 4
-    assert y == 108, y
+    y = my + mh + 3
+    assert y == 103, y
 
     # --- numbers strip (v8: no superscript numerals)
-    ny, nh = y, 52
+    ny, nh = y, 48
     d.rectangle([MARGIN, ny, MARGIN + CW, ny + nh], fill=CARD,
                 outline=CARD_LINE)
-    d.text((MARGIN + 8, ny + 16), "FRIDAY\nIN NUMBERS", font=font(8),
+    d.text((MARGIN + 8, ny + 14), "FRIDAY\nIN NUMBERS", font=font(8),
            fill=RED)
     nxs, nws = col_xs(CW - 92, 6, gap=4, x0=MARGIN + 92)
     for (val, cap), cx, cw in zip(NUMBERS, nxs, nws):
-        vf = fit_oneline(d, val, [24, 22, 20, 18], cw - 16,
+        vf = fit_oneline(d, val, [22, 20, 18], cw - 16,
                          tag=f"number {val}")
         vw = d.textlength(val, font=vf)
         vx = cx + (cw - vw) // 2
-        d.text((vx, ny + 4), val, font=vf, fill=INK)
+        d.text((vx, ny + 2), val, font=vf, fill=INK)
         cap_lines = wrap(d, cap, font(8), cw - 8)
         assert len(cap_lines) <= 2, f"number caption over 2 lines: {cap}"
         for i, ln in enumerate(cap_lines):
-            d.text((cx + 4, ny + 30 + i * 10), ln, font=font(8),
+            d.text((cx + 4, ny + 27 + i * 10), ln, font=font(8),
                    fill=MUTED)
         if cx > MARGIN + 92:
             d.line([cx - 2, ny + 6, cx - 2, ny + nh - 6],
                    fill=CARD_LINE, width=1)
-    y = ny + nh + 4
-    assert y == 164, y
+    y = ny + nh + 3
+    assert y == 154, y
 
     # --- 3 big leads
-    ly, lh = y, 186
+    ly, lh = y, 256
     lxs, lws = col_xs(CW, 3, gap=6)
     for num, lx, lw in zip((1, 2, 3), lxs, lws):
         draw_lead(d, lx, ly, lw, lh, num, LEADS[num])
-    y = ly + lh + 4
-    assert y == 354, y
+    y = ly + lh + 3
+    assert y == 413, y
 
     # --- timeline strip: the day's spine, a labelled day arc
     # (DAWN / MORNING / AFTERNOON / TONIGHT + UTC clocks)
-    ty, th = y, 26
+    ty, th = y, 32
     d.rectangle([MARGIN, ty, MARGIN + CW, ty + th],
                 fill=(242, 234, 214), outline=CARD_LINE)
     # measure the whole strip, then draw it centred: arc labels
@@ -1222,40 +1244,40 @@ def build():
     total += d.textlength(sep, font=tf_r) * (len(TIMELINE) - 1)
     assert total <= CW - 16, f"timeline too wide: {total}"
     tx = MARGIN + (CW - total) // 2
-    d.text((tx, ty + 8), label, font=tf_b, fill=RED)
+    d.text((tx, ty + 11), label, font=tf_b, fill=RED)
     tx += d.textlength(label, font=tf_b)
-    d.text((tx, ty + 8), sep, font=tf_r, fill=RED)
+    d.text((tx, ty + 11), sep, font=tf_r, fill=RED)
     tx += d.textlength(sep, font=tf_r)
     for i, (arc, clock, txt) in enumerate(TIMELINE):
         if arc:
-            d.text((tx, ty + 8), arc, font=tf_b, fill=RED)
+            d.text((tx, ty + 11), arc, font=tf_b, fill=RED)
             tx += d.textlength(arc, font=tf_b)
-            d.text((tx, ty + 8), " ", font=tf_r, fill=BODY)
+            d.text((tx, ty + 11), " ", font=tf_r, fill=BODY)
             tx += d.textlength(" ", font=tf_r)
         if clock:
-            d.text((tx, ty + 8), clock, font=tf_b, fill=INK)
+            d.text((tx, ty + 11), clock, font=tf_b, fill=INK)
             tx += d.textlength(clock, font=tf_b)
-            d.text((tx, ty + 8), " ", font=tf_r, fill=BODY)
+            d.text((tx, ty + 11), " ", font=tf_r, fill=BODY)
             tx += d.textlength(" ", font=tf_r)
-        d.text((tx, ty + 8), txt, font=tf_r, fill=BODY)
+        d.text((tx, ty + 11), txt, font=tf_r, fill=BODY)
         tx += d.textlength(txt, font=tf_r)
         if i < len(TIMELINE) - 1:
-            d.text((tx, ty + 8), sep, font=tf_r, fill=RED)
+            d.text((tx, ty + 11), sep, font=tf_r, fill=RED)
             tx += d.textlength(sep, font=tf_r)
-    y = ty + th + 4
-    assert y == 384, y
+    y = ty + th + 3
+    assert y == 448, y
 
     # --- 2 rows x 5 medium cards
     for row, nums in enumerate(((4, 5, 6, 7, 8), (9, 10, 11, 12, 13))):
-        ry, rh = y, 160
+        ry, rh = y, 146
         mxs, mws = col_xs(CW, 5, gap=6)
         for num, mx, mw in zip(nums, mxs, mws):
             draw_medium(d, mx, ry, mw, rh, num, MEDIUM[num])
-        y = ry + rh + 4
-    assert y == 712, y
+        y = ry + rh + 3
+    assert y == 746, y
 
     # --- map + briefs band
-    by, bh = y, 222
+    by, bh = y, 196
     map_w = 330
     d.rectangle([MARGIN, by, MARGIN + map_w, by + bh], fill=CARD,
                 outline=CARD_LINE)
@@ -1283,7 +1305,7 @@ def build():
     for ci, col in enumerate(bcols):
         cx = bx + 8 + ci * (col_w + 8)
         for ri, (place, text, src, claim) in enumerate(col):
-            ry = by + 26 + ri * 20
+            ry = by + 26 + ri * 17
             kf = font(9)
             kw = d.textlength(place + " ", font=kf)
             d.text((cx, ry), place, font=kf, fill=RED)
@@ -1302,30 +1324,30 @@ def build():
             d.text((cx + col_w - src_w, ry), src, font=font(8),
                    fill=MUTED)
             if ri < len(col) - 1:
-                d.line([cx, ry + 14, cx + col_w, ry + 14],
+                d.line([cx, ry + 12, cx + col_w, ry + 12],
                        fill=(238, 232, 220), width=1)
-    y = by + bh + 4
-    assert y == 938, y
+    y = by + bh + 3
+    assert y == 945, y
 
     # --- DATE CHECK strip: red-framed, 9 verified wrong-date items,
     # two lines (v8 grows 4 -> 9)
-    cy, ch = y, 38
+    cy, ch = y, 36
     d.rectangle([MARGIN, cy, MARGIN + CW, cy + ch], fill=(255, 240, 240),
                 outline=RED, width=2)
     for li, line in enumerate(DATE_CHECK_LINES):
         cf = fit_oneline(d, line, [9, 8], CW - 16, tag=f"date check {li}")
         cw = d.textlength(line, font=cf)
-        d.text((MARGIN + (CW - cw) // 2, cy + 6 + li * 15), line, font=cf,
+        d.text((MARGIN + (CW - cw) // 2, cy + 5 + li * 14), line, font=cf,
                fill=(120, 20, 20))
-    y = cy + ch + 4
-    assert y == 980, y
+    y = cy + ch + 3
+    assert y == 984, y
 
     # --- footer
-    fy, fh = y, 40
+    fy, fh = y, 36
     sf2 = fit_oneline(d, SOURCES, [8, 7], CW, tag="footer sources")
-    d.text((MARGIN, fy + 2), SOURCES, font=sf2, fill=MUTED)
-    d.text((MARGIN, fy + 14), FOOTNOTE, font=font(9), fill=BODY)
-    d.text((MARGIN, fy + 26), LEGEND, font=font(9), fill=INK)
+    d.text((MARGIN, fy + 1), SOURCES, font=sf2, fill=MUTED)
+    d.text((MARGIN, fy + 12), FOOTNOTE, font=font(9), fill=BODY)
+    d.text((MARGIN, fy + 23), LEGEND, font=font(9), fill=INK)
     y = fy + fh + 4
     assert y == 1024, y
     return img
