@@ -211,7 +211,7 @@ are forbidden in v11. 32 stories: 13 pictured + 19 brief.
 - `build.py` — the renderer (stdlib + Pillow). Draws every scene in
   code (no AI images, no network at runtime). Deterministic: run it
   three times in separate dirs and `entry.png` is byte-identical
-  (md5 `82415d3dd85b0e555f78ff7b5828690f`). Every text block is
+  (md5 `9f0e99114b49ae71e15c37a90ea6ff29`). Every text block is
   measured and asserted to fit before it is drawn.
 - `main.py` — entry point (stdlib only): verifies `entry.png` is a
   PNG and delivers it to MAKEFUN_OUTPUT_DIR (mode 0644), reporting size and md5.
